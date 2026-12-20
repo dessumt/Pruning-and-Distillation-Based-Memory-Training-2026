@@ -1,0 +1,16 @@
+{
+  "previous_project": "course_projects/matched_pruning_grid_20261216",
+  "previous_preflight_status_sha256": "1ac37647a36f50e6f557f22a5413c36d2e45de1f48912fb11cf221b955d7c7b1",
+  "reason": "FP32-only fixed tolerance failed atFFN40 because small matrix-rounding differences accumulate in recurrent memory. Added FP64 mathematical equivalence; preserved all FP32 diagnostics. No pruning ranking, training, loss or evaluation changes. Actual training and resource measurements remain FP32.",
+  "fp64_max_action_error": 6.590283874174929e-13,
+  "fp64_max_memory_error": 6.1732841061257204e-12,
+  "full_recovery_runs_in_previous_revision": 0,
+  "all_four_gradient_smokes_passed": true,
+  "existing_completed_series_analyzer_checked": [
+    "unstructured_ffn70",
+    "unstructured_ffn80",
+    "unstructured_ffn90",
+    "unstructured_cnn90",
+    "structural_ffn25"
+  ]
+}

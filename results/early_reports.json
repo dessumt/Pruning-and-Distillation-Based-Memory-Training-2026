@@ -1,0 +1,796 @@
+[
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v1/launch.json",
+    "contents": {
+      "controller_pid": 38075,
+      "run_root": "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v1",
+      "protocol_sha256": "0ab928d2217fec7493cd99f47c528a9687f45822fb289709999dec55dfbc28ee",
+      "launched_unix": 1795987697.5054154,
+      "command": [
+        "ENVIRONMENT/bin/python",
+        "-B",
+        "course_projects/ffn_pruning_distillation_short_20261130/run_study.py",
+        "--run",
+        "reports/run_20261130_v1"
+      ]
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v1/protocol.json",
+    "contents": {
+      "run_dir": "reports/run_20261130_v1",
+      "tag": "run_20261130_v1",
+      "python": "ENVIRONMENT/bin/python",
+      "authorization": "User: ЗАПУСТИ ТОГДА. Entire agreed pruning+recovery study, only in this separate folder.",
+      "teacher_training_seed": 0,
+      "updates_per_arm": 5000,
+      "batch": 16,
+      "lr": 0.0001,
+      "kd_weight": 1.0,
+      "recovery_seed": 0,
+      "training_device": "cuda",
+      "evaluation_device": "cpu",
+      "evaluation": {
+        "smoke": {
+          "start_seed": 2030112900,
+          "episodes": 2
+        },
+        "validation": {
+          "start_seed": 2030113000,
+          "episodes": 50
+        },
+        "test": {
+          "start_seed": 2030114000,
+          "episodes": 300
+        }
+      },
+      "max_resource_wait_seconds": 14400,
+      "code_sha256": {
+        "compare.py": "381d3696fc299f170ae0974e250cde6f0fd56a7340b06d6fdf54c896b85e5111",
+        "core.py": "f37ff3ce538feda7addfa261f5bba70fa766d5e39831c8da1b1d0b086feb4b86",
+        "evaluate.py": "defc3282ebafa4a092d111872e138e54b37124154fc69446df251852439d1c4b",
+        "measure_memory.py": "955c9f4551cfc8122b1664c4aebf447b8eece23f508c19c9f23ed36e15b27876",
+        "prepare.py": "a600d8ee49f3b99e1b241822b34a11f2285f590989ad85b7829810a773446d33",
+        "run_study.py": "4f29b1465e727cafd393aa877f44fa5544b0120b810f385a3343699f0beea773",
+        "selftest.py": "5cfd611f56f8ac1d928d19f246a36100fbfb003d2585a0bc4f241a4804cc9f7d",
+        "train.py": "e01994b24621a79239a22c01dff54606173961229d69c7d25f9dba65c956857c",
+        "config.json": "99163190ca5b620b27e2da535f347fc8fa86cb3b72c6c369429307f64852b781"
+      },
+      "selection_rule": "validation_only_drop5to25pp_nearest10pp_tie_lower_fraction; otherwise stop before recovery/test",
+      "original_loss": "unweighted BC + MemUP, lambda1, active mean, TBPTT1, original fixed targets",
+      "no_new_detectors": true,
+      "no_original_project_edits": true,
+      "no_automatic_retries": true,
+      "no_video_recordings": true
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v1/selection.json",
+    "contents": {
+      "split": "validation",
+      "episodes": 50,
+      "paired_initial_states_verified": true,
+      "comparisons": [
+        {
+          "checkpoint": "prepared/main/baseline/model.pt",
+          "sr": 0.96,
+          "sr_wilson95": [
+            0.8653990931249297,
+            0.9889611156723802
+          ],
+          "difference_vs_baseline_pp": 0.0,
+          "paired_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "baseline_success_variant_failure": 0,
+          "baseline_failure_variant_success": 0,
+          "metadata": {
+            "variant": "baseline",
+            "fraction": 0.0,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 0,
+            "ffn_mask_fraction": 0.0,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.0,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "prepared/main/pruned_20/model.pt",
+          "sr": 0.96,
+          "sr_wilson95": [
+            0.8653990931249297,
+            0.9889611156723802
+          ],
+          "difference_vs_baseline_pp": 0.0,
+          "paired_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "baseline_success_variant_failure": 0,
+          "baseline_failure_variant_success": 0,
+          "metadata": {
+            "variant": "pruned_20",
+            "fraction": 0.2,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 419430,
+            "ffn_mask_fraction": 0.19999980926513672,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.07286660232951452,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "prepared/main/pruned_40/model.pt",
+          "sr": 0.96,
+          "sr_wilson95": [
+            0.8653990931249297,
+            0.9889611156723802
+          ],
+          "difference_vs_baseline_pp": 0.0,
+          "paired_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "baseline_success_variant_failure": 0,
+          "baseline_failure_variant_success": 0,
+          "metadata": {
+            "variant": "pruned_40",
+            "fraction": 0.4,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 838860,
+            "ffn_mask_fraction": 0.39999961853027344,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.14573320465902903,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "prepared/main/pruned_60/model.pt",
+          "sr": 0.94,
+          "sr_wilson95": [
+            0.8378290831116182,
+            0.979385029651026
+          ],
+          "difference_vs_baseline_pp": -2.0,
+          "paired_bootstrap95_pp": [
+            -6.0,
+            0.0
+          ],
+          "baseline_success_variant_failure": 1,
+          "baseline_failure_variant_success": 0,
+          "metadata": {
+            "variant": "pruned_60",
+            "fraction": 0.6,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 1258291,
+            "ffn_mask_fraction": 0.5999999046325684,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.21859998071622713,
+            "dense_tensor_shapes_unchanged": true
+          }
+        }
+      ],
+      "selection": null,
+      "selection_note": "No predefined suitable level; report results and revise protocol before any final test."
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v1/status.json",
+    "contents": {
+      "status": "needs_selection_review",
+      "started_utc": "2026-11-29T21:28:18.491661+00:00",
+      "controller_pid": 38075,
+      "protocol_sha256": "0ab928d2217fec7493cd99f47c528a9687f45822fb289709999dec55dfbc28ee",
+      "completed": [
+        {
+          "label": "validation_baseline",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T21:29:56.874733+00:00",
+          "log": "reports/run_20261130_v1/validation_baseline.log"
+        },
+        {
+          "label": "validation_pruned_20",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T21:31:35.181224+00:00",
+          "log": "reports/run_20261130_v1/validation_pruned_20.log"
+        },
+        {
+          "label": "validation_pruned_40",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T21:33:15.492754+00:00",
+          "log": "reports/run_20261130_v1/validation_pruned_40.log"
+        },
+        {
+          "label": "validation_pruned_60",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T21:34:55.801813+00:00",
+          "log": "reports/run_20261130_v1/validation_pruned_60.log"
+        },
+        {
+          "label": "select",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T21:34:57.959013+00:00",
+          "log": "reports/run_20261130_v1/select.log"
+        }
+      ],
+      "active": null,
+      "updated_utc": "2026-11-29T21:34:57.962048+00:00",
+      "selection": null,
+      "reason": "No pruning level satisfies the predeclared validation criterion. Training/test not started."
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/RESULTS_RU.txt",
+    "contents": "Прунинг FFN и восстановление DT–RMT–MemUP: результаты\n\nСтатус: complete_verified. Все 14 этапов завершились с кодом0.\nЗавершение: 30.11.2026, 02:09:55 по Москве. Продолжительность v2:74.3минуты.\nПроверка сохранённых результатов:30.11.2026. Новых обучений при проверке нет.\n\nВыбор степени прунинга:200 общих новых validation-сцен\nИсходная модель:193/200 =96.5%.\nПрунинг60% FFN:182/200 =91.0%, падение5.5п.п.\nПрунинг70% FFN:164/200 =82.0%, падение14.5п.п.\nПрунинг80% FFN:125/200 =62.5%, падение34.0п.п.\nПрунинг90% FFN:84/200 =42.0%, падение54.5п.п.\n\nВыбран60%. Уровни60% и70% удовлетворяют критерию падения5–25п.п. и точному\nпарному тесту с поправкой на четыре сравнения. Оба находятся на расстоянии\n4.5п.п. от целевого падения10п.п.; по заранее записанному правилу при равенстве\nвыбирается меньшая степень прунинга. Финальный test в выборе не использован.\nПервые50сцен отдельного v1 сохранены в отчёте первого запуска:48/48/48/47\nуспехов для исходной/20/40/60%. Эти результаты не смешаны с новыми200сценами.\n\nИтоговый независимый test:300 одинаковых новых сцен для четырёх вариантов\nИсходная модель:293/300 =97.67%.\nПрунинг60% без восстановления:266/300 =88.67%.\nПрунинг60% + обычное дообучение:292/300 =97.33%.\nПрунинг60% + дообучение с дистилляцией действий:292/300 =97.33%.\n\nПосле прунинга успешность упала на9.00п.п. Парный bootstrap95% даёт интервал\nдля разности «pruned–baseline» от−12.33 до−6.00п.п. Оба способа восстановления\nприбавили8.67п.п. и остались на0.33п.п. ниже исходной модели: одна сцена из300.\nЭто описание наблюдаемого результата, а не доказательство эквивалентности.\n\nОба способа исправили26 из27 дополнительных неудач, появившихся после прунинга.\nИх успехи и неудачи совпадают по всем300сценам. Сохранились семь неудач исходной\nмодели и одна дополнительная сцена2030114129. По этому тесту преимущество\nдистилляции над обычным дообучением не обнаружено. Дистилляция действительно\nприменялась: её слагаемое в записанных шагах обучения ненулевое. Причины\nконкретных неудач не установлены одним лишь сравнением исходов сцен.\n\nУсловия обучения и честность сравнения\nОбе ветви:5000 обновлений, batch16, AdamLR0.0001, seed0, один исходный\nпрореженный checkpoint и одинаковый порядок обучающих примеров/шагов.\nОбычная ветвь:исходный BC+MemUP. Вторая ветвь:тот же loss плюс KD действий\nс коэффициентом1 от замороженной исходной модели с независимой памятью.\nМаски сохраняются во время обучения. Тестовые сцены не используются в loss.\nОбычное восстановление заняло144.2с, с KD154.2с; это время этих запусков,\nне отдельный бенчмарк производительности. Все политики оценивались наCPU.\n\nПроверки и ограничения\nПодтверждены общие начальные состояния, одинаковый бюджет и порядок обучения,\nконтрольные суммы четырёх итоговых checkpoint и всех1200 итоговых трасс.\nЗащищённые исходные файлы не изменены. Данные читаются только для чтения;\nих размеры и mtime сохранены, повторного полного хеширования5.7ГиБ не было.\nВыполнено1000 validation-rollout,1200 test-rollout и10000 обновлений обучения.\nЭто один checkpoint учителя и один seed восстановления. Повторяемость по\nдругим seed обучения не измерена. Не подбирать новые параметры по этому test.\n\n60% относится только к FFN:обнулён1 258 291 вес из5 756 135 параметров модели,\nто есть21.86% всех параметров. Это неструктурированный прунинг в плотных\nтензорах:уменьшение файла весов или ускорение инференса не продемонстрировано.\nВся отдельная серверная папка занимает около698.69МиБ; общий датасет не копирован.\n\nФайлы в этой папке:protocol.json,selection.json,final_comparison.json,\nstatus.json,final_integrity_audit.json. Полные результаты и логи обучения\nнаходятся в evaluations/run_20261130_v2_test_* и recovery/run_20261130_v2_*.\nВсе исходные результаты оставлены на сервере; локально сохранены также\nитоговые JSON с исходами сцен. Локальный архив не содержит весов и датасета.\n"
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/final_comparison.json",
+    "contents": {
+      "split": "test",
+      "episodes": 300,
+      "paired_initial_states_verified": true,
+      "comparisons": [
+        {
+          "checkpoint": "prepared/main/baseline/model.pt",
+          "sr": 0.9766666666666667,
+          "sr_wilson95": [
+            0.9526280277317246,
+            0.9886523397008747
+          ],
+          "difference_vs_baseline_pp": 0.0,
+          "paired_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "baseline_success_variant_failure": 0,
+          "baseline_failure_variant_success": 0,
+          "metadata": {
+            "variant": "baseline",
+            "fraction": 0.0,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 0,
+            "ffn_mask_fraction": 0.0,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.0,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "prepared/main/pruned_60/model.pt",
+          "sr": 0.8866666666666667,
+          "sr_wilson95": [
+            0.8458006041283088,
+            0.9177554981247089
+          ],
+          "difference_vs_baseline_pp": -9.0,
+          "paired_bootstrap95_pp": [
+            -12.333333333333334,
+            -6.0
+          ],
+          "baseline_success_variant_failure": 27,
+          "baseline_failure_variant_success": 0,
+          "metadata": {
+            "variant": "pruned_60",
+            "fraction": 0.6,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 1258291,
+            "ffn_mask_fraction": 0.5999999046325684,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.21859998071622713,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "recovery/run_20261130_v2_ft_s0/model.pt",
+          "sr": 0.9733333333333334,
+          "sr_wilson95": [
+            0.9482710570494102,
+            0.9864269301913529
+          ],
+          "difference_vs_baseline_pp": -0.33333333333333337,
+          "paired_bootstrap95_pp": [
+            -1.0,
+            0.0
+          ],
+          "baseline_success_variant_failure": 1,
+          "baseline_failure_variant_success": 0,
+          "metadata": {
+            "optimizer_updates": 5000,
+            "kd_weight": 0.0,
+            "recovery_seed": 0,
+            "schedule_sha256": "480951a4b678b16482f38175215a7ea9721c1501448e0768d7cdc5d9372ab2d8",
+            "teacher_unchanged": true,
+            "seconds": 144.19766020588577,
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 1258291,
+            "ffn_mask_fraction": 0.5999999046325684,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.21859998071622713,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "recovery/run_20261130_v2_kd_s0/model.pt",
+          "sr": 0.9733333333333334,
+          "sr_wilson95": [
+            0.9482710570494102,
+            0.9864269301913529
+          ],
+          "difference_vs_baseline_pp": -0.33333333333333337,
+          "paired_bootstrap95_pp": [
+            -1.0,
+            0.0
+          ],
+          "baseline_success_variant_failure": 1,
+          "baseline_failure_variant_success": 0,
+          "metadata": {
+            "optimizer_updates": 5000,
+            "kd_weight": 1.0,
+            "recovery_seed": 0,
+            "schedule_sha256": "480951a4b678b16482f38175215a7ea9721c1501448e0768d7cdc5d9372ab2d8",
+            "teacher_unchanged": true,
+            "seconds": 154.17352184001356,
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 1258291,
+            "ffn_mask_fraction": 0.5999999046325684,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.21859998071622713,
+            "dense_tensor_shapes_unchanged": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/launch.json",
+    "contents": {
+      "controller_pid": 44017,
+      "run_root": "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v2",
+      "protocol_sha256": "eae7a8ddb107145140be44574c5388aaec0f3bb8532a31182a881eb9cd6df414",
+      "launched_utc": "2026-11-29T21:55:36.705714+00:00",
+      "command": [
+        "ENVIRONMENT/bin/python",
+        "-B",
+        "course_projects/ffn_pruning_distillation_short_20261130/run_study_v2.py",
+        "--run",
+        "reports/run_20261130_v2"
+      ]
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/local_checks.json",
+    "contents": {
+      "syntax_parsed": true,
+      "local_selection_checks": "PASS: exact paired probabilities, four-comparison correction, practical bounds, tie break, no-selection case"
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/protocol.json",
+    "contents": {
+      "run_dir": "reports/run_20261130_v2",
+      "tag": "run_20261130_v2",
+      "python": "ENVIRONMENT/bin/python",
+      "created_utc": "2026-11-29T21:55:36.699413+00:00",
+      "authorization": "User authorized isolated full study, then requested a convincing pruning level. Finite extension to stronger FFN pruning and fresh validation only.",
+      "amendment_reason": "First 50 scenes: baseline/20/40/60 = 48/48/48/47 successes. No initial candidate met the preregistered 5..25pp degradation rule. All original results retained. No recovery or final test run previously.",
+      "previous_protocol_sha256": "0ab928d2217fec7493cd99f47c528a9687f45822fb289709999dec55dfbc28ee",
+      "previous_selection_sha256": "9369927e48d0ea6cf9d369bade3cdce08e7cad552a27618d3006c47041a74e3a",
+      "teacher_training_seed": 0,
+      "updates_per_arm": 5000,
+      "batch": 16,
+      "lr": 0.0001,
+      "kd_weight": 1.0,
+      "recovery_seed": 0,
+      "training_device": "cuda",
+      "evaluation_device": "cpu",
+      "evaluation": {
+        "validation": {
+          "start_seed": 2030113200,
+          "episodes": 200
+        },
+        "test": {
+          "start_seed": 2030114000,
+          "episodes": 300
+        }
+      },
+      "candidates": [
+        {
+          "name": "baseline",
+          "fraction": 0.0,
+          "checkpoint": "prepared/main/baseline/model.pt"
+        },
+        {
+          "name": "pruned_60",
+          "fraction": 0.6,
+          "checkpoint": "prepared/main/pruned_60/model.pt"
+        },
+        {
+          "name": "pruned_70",
+          "fraction": 0.7,
+          "checkpoint": "prepared/extended_v2/pruned_70/model.pt"
+        },
+        {
+          "name": "pruned_80",
+          "fraction": 0.8,
+          "checkpoint": "prepared/extended_v2/pruned_80/model.pt"
+        },
+        {
+          "name": "pruned_90",
+          "fraction": 0.9,
+          "checkpoint": "prepared/extended_v2/pruned_90/model.pt"
+        }
+      ],
+      "prepared_dir": "prepared/extended_v2",
+      "selection": {
+        "fractions": [
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "family_alpha": 0.05,
+        "comparisons": 4,
+        "practical_drop_pp": [
+          5,
+          25
+        ],
+        "target_drop_pp": 10,
+        "test": "two-sided exact McNemar on discordant paired outcomes",
+        "multiplicity": "Bonferroni: individual p <= .05/4; all four comparisons reported",
+        "rule": "drop5to25pp_and_exact_p_le_0.0125_nearest10pp_tie_lower_fraction",
+        "no_eligible_candidate": "Stop before recovery/test and report all results. No automatic search expansion."
+      },
+      "max_resource_wait_seconds": 14400,
+      "code_sha256": {
+        "compare.py": "381d3696fc299f170ae0974e250cde6f0fd56a7340b06d6fdf54c896b85e5111",
+        "core.py": "f37ff3ce538feda7addfa261f5bba70fa766d5e39831c8da1b1d0b086feb4b86",
+        "evaluate.py": "defc3282ebafa4a092d111872e138e54b37124154fc69446df251852439d1c4b",
+        "evaluate_validation_v2.py": "ee59a48a4b43f1f1ca005e1431a068b6efbdd3f01e0ffa4354afe26a136c12d1",
+        "measure_memory.py": "955c9f4551cfc8122b1664c4aebf447b8eece23f508c19c9f23ed36e15b27876",
+        "prepare.py": "a600d8ee49f3b99e1b241822b34a11f2285f590989ad85b7829810a773446d33",
+        "prepare_extended.py": "57a26cbe56d67f6af335fec3ac02ea971be5462821d446e7a427cedd07da94c5",
+        "run_study.py": "4f29b1465e727cafd393aa877f44fa5544b0120b810f385a3343699f0beea773",
+        "run_study_v2.py": "bf659929941eb3675fdd930f41c432fd5b904b58585e6b03120e7efd8de258ab",
+        "select_extended.py": "61a3f443f28dd8271d5fc06e42528db5dadb0501e3baf6c36374276abf58e063",
+        "selftest.py": "5cfd611f56f8ac1d928d19f246a36100fbfb003d2585a0bc4f241a4804cc9f7d",
+        "train.py": "e01994b24621a79239a22c01dff54606173961229d69c7d25f9dba65c956857c",
+        "config.json": "99163190ca5b620b27e2da535f347fc8fa86cb3b72c6c369429307f64852b781"
+      },
+      "original_loss": "unweighted BC + MemUP, lambda1, active mean, TBPTT1, original fixed targets",
+      "selection_is_exploratory": true,
+      "independent_final_test": true,
+      "final_test_limitation": "Single teacher and recovery seed; does not measure training-seed variability.",
+      "no_original_project_edits": true,
+      "no_automatic_retries": true,
+      "no_video_recordings": true
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/selection.json",
+    "contents": {
+      "split": "validation",
+      "start_seed": 2030113200,
+      "episodes": 200,
+      "paired_initial_states_verified": true,
+      "comparisons": [
+        {
+          "checkpoint": "prepared/main/baseline/model.pt",
+          "successes": 193,
+          "sr": 0.965,
+          "sr_wilson95": [
+            0.9295293884777092,
+            0.9829444579914328
+          ],
+          "drop_pp": 0.0,
+          "difference_vs_baseline_pp": -0.0,
+          "paired_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "baseline_success_variant_failure": 0,
+          "baseline_failure_variant_success": 0,
+          "mcnemar_exact_p_two_sided": 1.0,
+          "bonferroni_adjusted_p": 1.0,
+          "eligible": false,
+          "metadata": {
+            "variant": "baseline",
+            "fraction": 0.0,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 0,
+            "ffn_mask_fraction": 0.0,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.0,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "prepared/main/pruned_60/model.pt",
+          "successes": 182,
+          "sr": 0.91,
+          "sr_wilson95": [
+            0.8622342812328346,
+            0.9423125511378069
+          ],
+          "drop_pp": 5.5,
+          "difference_vs_baseline_pp": -5.5,
+          "paired_bootstrap95_pp": [
+            -9.0,
+            -2.0
+          ],
+          "baseline_success_variant_failure": 12,
+          "baseline_failure_variant_success": 1,
+          "mcnemar_exact_p_two_sided": 0.00341796875,
+          "bonferroni_adjusted_p": 0.013671875,
+          "eligible": true,
+          "metadata": {
+            "variant": "pruned_60",
+            "fraction": 0.6,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 1258291,
+            "ffn_mask_fraction": 0.5999999046325684,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.21859998071622713,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "prepared/extended_v2/pruned_70/model.pt",
+          "successes": 164,
+          "sr": 0.82,
+          "sr_wilson95": [
+            0.7608852497127511,
+            0.8670537414057983
+          ],
+          "drop_pp": 14.5,
+          "difference_vs_baseline_pp": -14.5,
+          "paired_bootstrap95_pp": [
+            -19.5,
+            -9.5
+          ],
+          "baseline_success_variant_failure": 30,
+          "baseline_failure_variant_success": 1,
+          "mcnemar_exact_p_two_sided": 2.9802322387695312e-08,
+          "bonferroni_adjusted_p": 1.1920928955078125e-07,
+          "eligible": true,
+          "metadata": {
+            "variant": "pruned_70",
+            "fraction": 0.7,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 1468006,
+            "ffn_mask_fraction": 0.6999998092651367,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.2550332818809844,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "prepared/extended_v2/pruned_80/model.pt",
+          "successes": 125,
+          "sr": 0.625,
+          "sr_wilson95": [
+            0.5561430369897816,
+            0.6891456314159018
+          ],
+          "drop_pp": 34.0,
+          "difference_vs_baseline_pp": -34.0,
+          "paired_bootstrap95_pp": [
+            -40.5,
+            -27.500000000000004
+          ],
+          "baseline_success_variant_failure": 69,
+          "baseline_failure_variant_success": 1,
+          "mcnemar_exact_p_two_sided": 1.2027867851011065e-19,
+          "bonferroni_adjusted_p": 4.811147140404426e-19,
+          "eligible": false,
+          "metadata": {
+            "variant": "pruned_80",
+            "fraction": 0.8,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 1677721,
+            "ffn_mask_fraction": 0.7999997138977051,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.29146658304574163,
+            "dense_tensor_shapes_unchanged": true
+          }
+        },
+        {
+          "checkpoint": "prepared/extended_v2/pruned_90/model.pt",
+          "successes": 84,
+          "sr": 0.42,
+          "sr_wilson95": [
+            0.35373599161616726,
+            0.4892792606041954
+          ],
+          "drop_pp": 54.5,
+          "difference_vs_baseline_pp": -54.5,
+          "paired_bootstrap95_pp": [
+            -61.5,
+            -47.5
+          ],
+          "baseline_success_variant_failure": 110,
+          "baseline_failure_variant_success": 1,
+          "mcnemar_exact_p_two_sided": 8.628166150854817e-32,
+          "bonferroni_adjusted_p": 3.4512664603419266e-31,
+          "eligible": false,
+          "metadata": {
+            "variant": "pruned_90",
+            "fraction": 0.9,
+            "optimizer_updates": 0,
+            "teacher_sha256": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+            "ffn_weights": 2097152,
+            "masked_ffn_weights": 1887436,
+            "ffn_mask_fraction": 0.8999996185302734,
+            "all_parameters": 5756135,
+            "masked_fraction_of_all_parameters": 0.32789988421049887,
+            "dense_tensor_shapes_unchanged": true
+          }
+        }
+      ],
+      "selection": {
+        "checkpoint": "prepared/main/pruned_60/model.pt",
+        "fraction": 0.6,
+        "validation_drop_pp": 5.5,
+        "mcnemar_p": 0.00341796875,
+        "rule": "drop5to25pp_and_exact_p_le_0.0125_nearest10pp_tie_lower_fraction"
+      },
+      "selection_protocol": {
+        "fractions": [
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "family_alpha": 0.05,
+        "comparisons": 4,
+        "practical_drop_pp": [
+          5,
+          25
+        ],
+        "target_drop_pp": 10,
+        "test": "two-sided exact McNemar on discordant paired outcomes",
+        "multiplicity": "Bonferroni: individual p <= .05/4; all four comparisons reported",
+        "rule": "drop5to25pp_and_exact_p_le_0.0125_nearest10pp_tie_lower_fraction",
+        "no_eligible_candidate": "Stop before recovery/test and report all results. No automatic search expansion."
+      },
+      "note": "Exploratory model selection on fresh validation; final test remains separate. Pointwise bootstrap intervals are descriptive; eligibility uses exact test with Bonferroni."
+    }
+  },
+  {
+    "source": "ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/status.json",
+    "contents": {
+      "status": "complete_verified",
+      "started_utc": "2026-11-29T21:55:37.714415+00:00",
+      "controller_pid": 44017,
+      "protocol_sha256": "eae7a8ddb107145140be44574c5388aaec0f3bb8532a31182a881eb9cd6df414",
+      "completed": [
+        {
+          "label": "prepare_extended",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T21:55:41.939178+00:00",
+          "log": "reports/run_20261130_v2/prepare_extended.log"
+        },
+        {
+          "label": "validation_baseline",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:02:32.588494+00:00",
+          "log": "reports/run_20261130_v2/validation_baseline.log"
+        },
+        {
+          "label": "validation_pruned_60",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:08:47.207054+00:00",
+          "log": "reports/run_20261130_v2/validation_pruned_60.log"
+        },
+        {
+          "label": "validation_pruned_70",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:15:01.818531+00:00",
+          "log": "reports/run_20261130_v2/validation_pruned_70.log"
+        },
+        {
+          "label": "validation_pruned_80",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:21:16.435373+00:00",
+          "log": "reports/run_20261130_v2/validation_pruned_80.log"
+        },
+        {
+          "label": "validation_pruned_90",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:27:31.035307+00:00",
+          "log": "reports/run_20261130_v2/validation_pruned_90.log"
+        },
+        {
+          "label": "select",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:27:33.197629+00:00",
+          "log": "reports/run_20261130_v2/select.log"
+        },
+        {
+          "label": "recovery_ft",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:30:01.556309+00:00",
+          "log": "reports/run_20261130_v2/recovery_ft.log"
+        },
+        {
+          "label": "recovery_kd",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:32:39.922378+00:00",
+          "log": "reports/run_20261130_v2/recovery_kd.log"
+        },
+        {
+          "label": "test_baseline",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:41:58.731075+00:00",
+          "log": "reports/run_20261130_v2/test_baseline.log"
+        },
+        {
+          "label": "test_pruned",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T22:51:19.533381+00:00",
+          "log": "reports/run_20261130_v2/test_pruned.log"
+        },
+        {
+          "label": "test_ft",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T23:00:32.341162+00:00",
+          "log": "reports/run_20261130_v2/test_ft.log"
+        },
+        {
+          "label": "test_kd",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T23:09:53.134103+00:00",
+          "log": "reports/run_20261130_v2/test_kd.log"
+        },
+        {
+          "label": "compare_final",
+          "exit_code": 0,
+          "finished_utc": "2026-11-29T23:09:55.290146+00:00",
+          "log": "reports/run_20261130_v2/compare_final.log"
+        }
+      ],
+      "active": null,
+      "updated_utc": "2026-11-29T23:09:55.345234+00:00",
+      "selection": {
+        "checkpoint": "prepared/main/pruned_60/model.pt",
+        "fraction": 0.6,
+        "validation_drop_pp": 5.5,
+        "mcnemar_p": 0.00341796875,
+        "rule": "drop5to25pp_and_exact_p_le_0.0125_nearest10pp_tie_lower_fraction"
+      },
+      "matched_recovery_budget_verified": true,
+      "final_comparison": "reports/run_20261130_v2/final_comparison.json",
+      "total_validation_rollouts": 1000,
+      "total_test_rollouts": 1200,
+      "total_recovery_updates": 10000,
+      "source_inputs": {
+        "protected_file_hashes": 15,
+        "read_only_data_metadata": 6,
+        "unchanged": true,
+        "full_large_dataset_rehash": false
+      },
+      "finished_utc": "2026-11-29T23:09:55.345212+00:00"
+    }
+  }
+]

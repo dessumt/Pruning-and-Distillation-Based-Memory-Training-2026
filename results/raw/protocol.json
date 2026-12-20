@@ -1,0 +1,1691 @@
+{
+  "created_utc": "2026-12-15T22:05:54.909071+00:00",
+  "python": "python",
+  "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+  "authorization": "User requested the same pruning percentages as unstructured experiments, all on three seeds, same inference and peak VRAM measurements, automatically continued on the server, also CNN.",
+  "cases": [
+    {
+      "id": "structural_ffn20",
+      "label": "Структурный FFN 20%",
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 20,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_ffn20/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_ffn20_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn20_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn20_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn20_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn20_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn20_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn20_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn20_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn20_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn20_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn20_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn20_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn20_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          819,
+          819,
+          819,
+          819
+        ],
+        "cnn_projection_width": 256
+      }
+    },
+    {
+      "id": "unstructured_ffn20",
+      "label": "Неструктурный FFN 20%",
+      "component": "ffn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 20,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/main/pruned_20/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_unstructured_ffn20_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn20_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn20_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn20_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn20_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn20_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn20_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn20_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn20_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn20_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn20_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn20_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn20_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_ffn40",
+      "label": "Структурный FFN 40%",
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 40,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_ffn40/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_ffn40_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn40_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn40_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn40_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn40_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn40_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn40_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn40_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn40_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn40_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn40_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn40_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn40_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          614,
+          614,
+          614,
+          614
+        ],
+        "cnn_projection_width": 256
+      }
+    },
+    {
+      "id": "unstructured_ffn40",
+      "label": "Неструктурный FFN 40%",
+      "component": "ffn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 40,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/main/pruned_40/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_unstructured_ffn40_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn40_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn40_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn40_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn40_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn40_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn40_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn40_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn40_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn40_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn40_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_unstructured_ffn40_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn40_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_ffn60",
+      "label": "Структурный FFN 60%",
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 60,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_ffn60/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_ffn60_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn60_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn60_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn60_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn60_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn60_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn60_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn60_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn60_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn60_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn60_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn60_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn60_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          409,
+          409,
+          409,
+          409
+        ],
+        "cnn_projection_width": 256
+      }
+    },
+    {
+      "id": "unstructured_ffn60",
+      "label": "Неструктурный FFN 60%",
+      "component": "ffn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 60,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/main/pruned_60/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_unstructured_ffn60_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/run_20261130_v2_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn60_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/three_seeds_20261215_unstructured_ffn60_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn60_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/three_seeds_20261215_unstructured_ffn60_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn60_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/run_20261130_v2_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn60_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/three_seeds_20261215_unstructured_ffn60_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn60_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/three_seeds_20261215_unstructured_ffn60_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_ffn60_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_ffn70",
+      "label": "Структурный FFN 70%",
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 70,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_ffn70/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_ffn70_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn70_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn70_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn70_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn70_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn70_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn70_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn70_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn70_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn70_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn70_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn70_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn70_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          307,
+          307,
+          307,
+          307
+        ],
+        "cnn_projection_width": 256
+      }
+    },
+    {
+      "id": "unstructured_ffn70",
+      "label": "Неструктурный FFN 70%",
+      "component": "ffn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 70,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/extended_v2/pruned_70/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/run_20261130_high_pruning_v3_test_p70_pruned/result.json",
+      "new_pruned_test": false,
+      "test_start_seed": 2030115000,
+      "train_script": "train.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [],
+      "evaluation_seeds": [],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/run_20261130_high_pruning_v3_p70_ft_s0",
+            "evaluation_directory": "evaluations/run_20261130_high_pruning_v3_test_p70_ft"
+          },
+          "1": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p70_ft_s1",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p70_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p70_ft_s2",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p70_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/run_20261130_high_pruning_v3_p70_kd_s0",
+            "evaluation_directory": "evaluations/run_20261130_high_pruning_v3_test_p70_kd"
+          },
+          "1": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p70_kd_s1",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p70_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p70_kd_s2",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p70_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_ffn80",
+      "label": "Структурный FFN 80%",
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 80,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_ffn80/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_ffn80_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn80_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn80_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn80_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn80_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn80_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn80_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn80_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn80_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn80_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn80_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn80_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn80_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          204,
+          204,
+          204,
+          204
+        ],
+        "cnn_projection_width": 256
+      }
+    },
+    {
+      "id": "unstructured_ffn80",
+      "label": "Неструктурный FFN 80%",
+      "component": "ffn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 80,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/extended_v2/pruned_80/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/run_20261130_high_pruning_v3_test_p80_pruned/result.json",
+      "new_pruned_test": false,
+      "test_start_seed": 2030115000,
+      "train_script": "train.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [],
+      "evaluation_seeds": [],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/run_20261130_high_pruning_v3_p80_ft_s0",
+            "evaluation_directory": "evaluations/run_20261130_high_pruning_v3_test_p80_ft"
+          },
+          "1": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p80_ft_s1",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p80_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p80_ft_s2",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p80_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/run_20261130_high_pruning_v3_p80_kd_s0",
+            "evaluation_directory": "evaluations/run_20261130_high_pruning_v3_test_p80_kd"
+          },
+          "1": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p80_kd_s1",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p80_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p80_kd_s2",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p80_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_ffn90",
+      "label": "Структурный FFN 90%",
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 90,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_ffn90/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_ffn90_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn90_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn90_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn90_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn90_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn90_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn90_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn90_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn90_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn90_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn90_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_ffn90_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_ffn90_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          102,
+          102,
+          102,
+          102
+        ],
+        "cnn_projection_width": 256
+      }
+    },
+    {
+      "id": "unstructured_ffn90",
+      "label": "Неструктурный FFN 90%",
+      "component": "ffn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 90,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/extended_v2/pruned_90/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/run_20261130_high_pruning_v3_test_p90_pruned/result.json",
+      "new_pruned_test": false,
+      "test_start_seed": 2030115000,
+      "train_script": "train.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [],
+      "evaluation_seeds": [],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/run_20261130_high_pruning_v3_p90_ft_s0",
+            "evaluation_directory": "evaluations/run_20261130_high_pruning_v3_test_p90_ft"
+          },
+          "1": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p90_ft_s1",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p90_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p90_ft_s2",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p90_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/run_20261130_high_pruning_v3_p90_kd_s0",
+            "evaluation_directory": "evaluations/run_20261130_high_pruning_v3_test_p90_kd"
+          },
+          "1": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p90_kd_s1",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p90_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/run_20261130_recovery_seeds_v4_p90_kd_s2",
+            "evaluation_directory": "evaluations/run_20261130_recovery_seeds_v4_test_p90_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_cnn70",
+      "label": "Структурный CNN-проектор 70%",
+      "component": "cnn",
+      "pruning_type": "structural",
+      "nominal_percentage": 70,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_cnn70/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_cnn70_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn70_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn70_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn70_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn70_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn70_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn70_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn70_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn70_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn70_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn70_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn70_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn70_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "cnn_projection_width": 76
+      }
+    },
+    {
+      "id": "unstructured_cnn70",
+      "label": "Неструктурный CNN-проектор 70%",
+      "component": "cnn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 70,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/run_20261130_cnn_pruning_v6/cnn_70/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/run_20261130_cnn_pruning_v6_test_cnn_70/result.json",
+      "new_pruned_test": false,
+      "test_start_seed": 2030115000,
+      "train_script": "train_cnn_v6.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn70_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn70_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn70_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn70_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn70_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn70_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn70_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn70_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn70_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn70_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn70_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn70_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_cnn80",
+      "label": "Структурный CNN-проектор 80%",
+      "component": "cnn",
+      "pruning_type": "structural",
+      "nominal_percentage": 80,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_cnn80/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_cnn80_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn80_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn80_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn80_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn80_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn80_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn80_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn80_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn80_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn80_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn80_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn80_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn80_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "cnn_projection_width": 51
+      }
+    },
+    {
+      "id": "unstructured_cnn80",
+      "label": "Неструктурный CNN-проектор 80%",
+      "component": "cnn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 80,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/run_20261130_cnn_pruning_v6/cnn_80/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/run_20261130_cnn_pruning_v6_test_cnn_80/result.json",
+      "new_pruned_test": false,
+      "test_start_seed": 2030115000,
+      "train_script": "train_cnn_v6.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn80_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn80_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn80_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn80_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn80_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn80_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn80_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn80_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn80_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn80_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_unstructured_cnn80_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_unstructured_cnn80_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_cnn90",
+      "label": "Структурный CNN-проектор 90%",
+      "component": "cnn",
+      "pruning_type": "structural",
+      "nominal_percentage": 90,
+      "matched_primary": true,
+      "project_root": "course_projects/matched_pruning_grid_20261216_v2",
+      "prepared_checkpoint": "prepared/grid/structural_cnn90/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/matched_grid_20261216_structural_cnn90_pruned/result.json",
+      "new_pruned_test": true,
+      "test_start_seed": 2030115000,
+      "train_script": "train_compact.py",
+      "evaluate_script": "evaluate_compact.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [
+        0,
+        1,
+        2
+      ],
+      "evaluation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn90_ft_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn90_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn90_ft_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn90_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn90_ft_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn90_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn90_kd_s0",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn90_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn90_kd_s1",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn90_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/matched_grid_20261216_structural_cnn90_kd_s2",
+            "evaluation_directory": "evaluations/matched_grid_20261216_structural_cnn90_kd_s2"
+          }
+        }
+      },
+      "compact_arch": {
+        "ffn_hidden_sizes": [
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "cnn_projection_width": 25
+      }
+    },
+    {
+      "id": "unstructured_cnn90",
+      "label": "Неструктурный CNN-проектор 90%",
+      "component": "cnn",
+      "pruning_type": "unstructured",
+      "nominal_percentage": 90,
+      "matched_primary": true,
+      "project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "prepared_checkpoint": "prepared/run_20261130_cnn_pruning_v6/cnn_90/model.pt",
+      "baseline_project_root": "course_projects/ffn_pruning_distillation_short_20261130",
+      "baseline_result": "evaluations/run_20261130_high_pruning_v3_test_baseline/result.json",
+      "pruned_result": "evaluations/run_20261130_cnn_pruning_v6_test_cnn_90/result.json",
+      "new_pruned_test": false,
+      "test_start_seed": 2030115000,
+      "train_script": "train_cnn_v6.py",
+      "evaluate_script": "evaluate_test_v3.py",
+      "evaluate_extra_args": [
+        "--study-protocol",
+        "reports/run_20261130_high_pruning_v3/protocol.json"
+      ],
+      "new_seeds": [],
+      "evaluation_seeds": [],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/run_20261130_cnn_pruning_v6_ft",
+            "evaluation_directory": "evaluations/run_20261130_cnn_pruning_v6_test_ft"
+          },
+          "1": {
+            "directory": "recovery/three_seeds_20261215_unstructured_cnn90_ft_s1",
+            "evaluation_directory": "evaluations/three_seeds_20261215_unstructured_cnn90_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/three_seeds_20261215_unstructured_cnn90_ft_s2",
+            "evaluation_directory": "evaluations/three_seeds_20261215_unstructured_cnn90_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/run_20261130_cnn_pruning_v6_kd",
+            "evaluation_directory": "evaluations/run_20261130_cnn_pruning_v6_test_kd"
+          },
+          "1": {
+            "directory": "recovery/three_seeds_20261215_unstructured_cnn90_kd_s1",
+            "evaluation_directory": "evaluations/three_seeds_20261215_unstructured_cnn90_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/three_seeds_20261215_unstructured_cnn90_kd_s2",
+            "evaluation_directory": "evaluations/three_seeds_20261215_unstructured_cnn90_kd_s2"
+          }
+        }
+      }
+    },
+    {
+      "id": "structural_ffn25",
+      "label": "Структурный FFN 25%",
+      "project_root": "course_projects/structured_ffn_20261215",
+      "prepared_checkpoint": "prepared/main/structured_25/model.pt",
+      "baseline_result": "evaluations/test_baseline/result.json",
+      "pruned_result": "evaluations/test_pruned/result.json",
+      "test_start_seed": 2036122000,
+      "train_script": "train_structural.py",
+      "evaluate_script": "evaluate_structural.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/ft_s0",
+            "evaluation_directory": "evaluations/test_ft"
+          },
+          "1": {
+            "directory": "recovery/three_seeds_20261215_structural_ffn25_ft_s1",
+            "evaluation_directory": "evaluations/three_seeds_20261215_structural_ffn25_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/three_seeds_20261215_structural_ffn25_ft_s2",
+            "evaluation_directory": "evaluations/three_seeds_20261215_structural_ffn25_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/kd_s0",
+            "evaluation_directory": "evaluations/test_kd"
+          },
+          "1": {
+            "directory": "recovery/three_seeds_20261215_structural_ffn25_kd_s1",
+            "evaluation_directory": "evaluations/three_seeds_20261215_structural_ffn25_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/three_seeds_20261215_structural_ffn25_kd_s2",
+            "evaluation_directory": "evaluations/three_seeds_20261215_structural_ffn25_kd_s2"
+          }
+        }
+      },
+      "new_pruned_test": false,
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 25,
+      "matched_primary": false,
+      "baseline_project_root": "course_projects/structured_ffn_20261215",
+      "evaluation_seeds": []
+    },
+    {
+      "id": "structural_ffn50",
+      "label": "Структурный FFN 50%",
+      "project_root": "course_projects/structured_ffn_20261215",
+      "prepared_checkpoint": "prepared/main/structured_50/model.pt",
+      "baseline_result": "evaluations/test_baseline/result.json",
+      "pruned_result": "evaluations/structural_levels_20261216_structural_ffn50_pruned/result.json",
+      "new_pruned_test": false,
+      "test_start_seed": 2036122000,
+      "train_script": "train_structural.py",
+      "evaluate_script": "evaluate_structural.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [],
+      "ffn_hidden_sizes": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn50_ft_s0",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn50_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn50_ft_s1",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn50_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn50_ft_s2",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn50_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn50_kd_s0",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn50_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn50_kd_s1",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn50_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn50_kd_s2",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn50_kd_s2"
+          }
+        }
+      },
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 50,
+      "matched_primary": false,
+      "baseline_project_root": "course_projects/structured_ffn_20261215",
+      "evaluation_seeds": []
+    },
+    {
+      "id": "structural_ffn75",
+      "label": "Структурный FFN 75%",
+      "project_root": "course_projects/structured_ffn_20261215",
+      "prepared_checkpoint": "prepared/main/structured_75/model.pt",
+      "baseline_result": "evaluations/test_baseline/result.json",
+      "pruned_result": "evaluations/structural_levels_20261216_structural_ffn75_pruned/result.json",
+      "new_pruned_test": false,
+      "test_start_seed": 2036122000,
+      "train_script": "train_structural.py",
+      "evaluate_script": "evaluate_structural.py",
+      "evaluate_extra_args": [],
+      "new_seeds": [],
+      "ffn_hidden_sizes": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "recovery": {
+        "ft": {
+          "0": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn75_ft_s0",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn75_ft_s0"
+          },
+          "1": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn75_ft_s1",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn75_ft_s1"
+          },
+          "2": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn75_ft_s2",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn75_ft_s2"
+          }
+        },
+        "kd": {
+          "0": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn75_kd_s0",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn75_kd_s0"
+          },
+          "1": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn75_kd_s1",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn75_kd_s1"
+          },
+          "2": {
+            "directory": "recovery/structural_levels_20261216_structural_ffn75_kd_s2",
+            "evaluation_directory": "evaluations/structural_levels_20261216_structural_ffn75_kd_s2"
+          }
+        }
+      },
+      "component": "ffn",
+      "pruning_type": "structural",
+      "nominal_percentage": 75,
+      "matched_primary": false,
+      "baseline_project_root": "course_projects/structured_ffn_20261215",
+      "evaluation_seeds": []
+    }
+  ],
+  "protected_sha256": {
+    "RESEARCH_PROJECT/runs/obs3_ppo2500_20261111/source/dtrmt_spec.py": "f3751546ba179e22d3da9cf757e73ac646d3f94b7a4d9b102161a28410f0b2ea",
+    "RESEARCH_PROJECT/runs/obs3_ppo2500_20261111/source/stage2_batch.py": "875f31ad9f159da76d2d786984a3d1322f5ccc9e63417960ce2a31ed588ca334",
+    "RESEARCH_PROJECT/runs/obs3_ppo2500_20261111/source/train_stage2.py": "e09d63be07e0b94c23e59ab92fc96a7df6f3b98965b15049473890a4b715df1a",
+    "RESEARCH_PROJECT/diagnostics/obs3_ppo2500_eval_20261111/source/eval_sim.py": "6606e9047b6f9be7f3a8aeb12a2393a872657ce22958def559efb86ab969713c",
+    "RESEARCH_PROJECT/diagnostics/obs3_ppo2500_eval_20261111/worker.py": "952068b98b6d3e2d07f4ffa1dad24b09ae61b59ce8d7ebfe27c5b7295cdaaa69",
+    "RESEARCH_PROJECT/runs/obs3_ppo2500_20261111/s0/memup/model.pt": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+    "RESEARCH_PROJECT/runs/obs3_ppo2500_20261111/s0/stage1/surprise.npz": "12f99f7c61c6599252d6c2326ac50782077070d279ebc9001601cce7aad38479",
+    "course_projects/ffn_pruning_distillation_short_20261130/reference/dtrmt_spec.py": "f3751546ba179e22d3da9cf757e73ac646d3f94b7a4d9b102161a28410f0b2ea",
+    "course_projects/ffn_pruning_distillation_short_20261130/reference/stage2_batch.py": "875f31ad9f159da76d2d786984a3d1322f5ccc9e63417960ce2a31ed588ca334",
+    "course_projects/ffn_pruning_distillation_short_20261130/reference/train_stage2.py": "e09d63be07e0b94c23e59ab92fc96a7df6f3b98965b15049473890a4b715df1a",
+    "course_projects/ffn_pruning_distillation_short_20261130/reference/eval_sim.py": "6606e9047b6f9be7f3a8aeb12a2393a872657ce22958def559efb86ab969713c",
+    "course_projects/ffn_pruning_distillation_short_20261130/reference/eval_worker.py": "952068b98b6d3e2d07f4ffa1dad24b09ae61b59ce8d7ebfe27c5b7295cdaaa69",
+    "course_projects/ffn_pruning_distillation_short_20261130/inputs/teacher.pt": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+    "course_projects/ffn_pruning_distillation_short_20261130/inputs/surprise.npz": "12f99f7c61c6599252d6c2326ac50782077070d279ebc9001601cce7aad38479",
+    "EXTERNAL_DATA/data2500/manifest.json": "717c9dc0fc4bffd957b061b7995649353e3635d4e00f44d809a0293a534bbca4",
+    "course_projects/ffn_pruning_distillation_short_20261130/compare.py": "381d3696fc299f170ae0974e250cde6f0fd56a7340b06d6fdf54c896b85e5111",
+    "course_projects/ffn_pruning_distillation_short_20261130/core.py": "f37ff3ce538feda7addfa261f5bba70fa766d5e39831c8da1b1d0b086feb4b86",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluate.py": "defc3282ebafa4a092d111872e138e54b37124154fc69446df251852439d1c4b",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepare.py": "a600d8ee49f3b99e1b241822b34a11f2285f590989ad85b7829810a773446d33",
+    "course_projects/ffn_pruning_distillation_short_20261130/selftest.py": "5cfd611f56f8ac1d928d19f246a36100fbfb003d2585a0bc4f241a4804cc9f7d",
+    "course_projects/ffn_pruning_distillation_short_20261130/train.py": "e01994b24621a79239a22c01dff54606173961229d69c7d25f9dba65c956857c",
+    "course_projects/ffn_pruning_distillation_short_20261130/measure_memory.py": "955c9f4551cfc8122b1664c4aebf447b8eece23f508c19c9f23ed36e15b27876",
+    "course_projects/ffn_pruning_distillation_short_20261130/run_study.py": "4f29b1465e727cafd393aa877f44fa5544b0120b810f385a3343699f0beea773",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepare_extended.py": "57a26cbe56d67f6af335fec3ac02ea971be5462821d446e7a427cedd07da94c5",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluate_validation_v2.py": "ee59a48a4b43f1f1ca005e1431a068b6efbdd3f01e0ffa4354afe26a136c12d1",
+    "course_projects/ffn_pruning_distillation_short_20261130/select_extended.py": "61a3f443f28dd8271d5fc06e42528db5dadb0501e3baf6c36374276abf58e063",
+    "course_projects/ffn_pruning_distillation_short_20261130/run_study_v2.py": "bf659929941eb3675fdd930f41c432fd5b904b58585e6b03120e7efd8de258ab",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluate_test_v3.py": "852c76a9888274ca28eee87ddccff642e53268ef06f00e6bb820491cf4a1df8e",
+    "course_projects/ffn_pruning_distillation_short_20261130/compare_recovery_v3.py": "8bd09c2c24c19f2473ce90f5601adc525fe9b1696c34e45783ec94ffb1daf281",
+    "course_projects/ffn_pruning_distillation_short_20261130/run_high_pruning_v3.py": "a197dff0eabb239b2a907056f31b60be0e097eb27a09f2a6da2ba953951737a5",
+    "course_projects/ffn_pruning_distillation_short_20261130/compare_seeds_v4.py": "069ad82d4456eb35ce225c52d75151600dd26e810089afb2a26725dce7bb4232",
+    "course_projects/ffn_pruning_distillation_short_20261130/run_recovery_seeds_v4.py": "6c513d29f7d2ae392be507338ced12c415fcf424d76f1d246a8dbc55b2130d41",
+    "course_projects/ffn_pruning_distillation_short_20261130/quant_core_v5.py": "de32adf07598b4654b9a08a947c30b9f6dd0f9f54574f3a3387ca18f8879feaa",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepare_quant_v5.py": "14c6da9878e1546ba7f433fc7e27e0e9caed966dfe044ca42b5550d5b3b5f621",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluate_quant_v5.py": "7524b7bd8e66123ec44c688a370b6dd8449d9b6916b3e8aa1c67bf3b089c9ac2",
+    "course_projects/ffn_pruning_distillation_short_20261130/benchmark_quant_v5.py": "8a5603eb762a690ad70a90a202467235f618f8ef7f8a3d9d629e00c5540f0afe",
+    "course_projects/ffn_pruning_distillation_short_20261130/compare_quant_v5.py": "35cecde7a80d74dd01270640349d7a3c73e7ce8406dc58c82250cd56250bc8b8",
+    "course_projects/ffn_pruning_distillation_short_20261130/run_quant_v5.py": "69c42b094b85efaed25707bc555c3642246dc9d6ef99fc40e4eb07b294c440ec",
+    "course_projects/ffn_pruning_distillation_short_20261130/cnn_core_v6.py": "01ae44812f8a866377e8f89de229e9632d617b474c0cbd5717e2506a050c2481",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepare_cnn_v6.py": "5b92cc505938e1a46b4d925def3bbf3a940daf9decd6b6b36b516651a25d4a08",
+    "course_projects/ffn_pruning_distillation_short_20261130/train_cnn_v6.py": "f31797fdff4d731d71d68ed8e68397ad3fb70ba9b07be29400df54974e249e65",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluate_cnn_v6.py": "c73db8e93446e781cfab8ecfba4f14f578b6077463353243f21e8dce43f06c66",
+    "course_projects/ffn_pruning_distillation_short_20261130/select_cnn_v6.py": "e1fa519a03b362ecaded046fc67475948344ac84f7b917dd26265b8a2f1b4292",
+    "course_projects/ffn_pruning_distillation_short_20261130/compare_cnn_v6.py": "af1663e58027590c8aaa991cdc934f512fb75673df3fe22d0867716f83a72c25",
+    "course_projects/ffn_pruning_distillation_short_20261130/run_cnn_v6.py": "ce4e4489c0a8926f9c67ac70577d8473799bf85b3e14a7245b81666a435350e5",
+    "course_projects/ffn_pruning_distillation_short_20261130/config.json": "99163190ca5b620b27e2da535f347fc8fa86cb3b72c6c369429307f64852b781",
+    "course_projects/ffn_pruning_distillation_short_20261130/inputs.json": "3d6d6ad0eed14e1f62bbe994c1d115da3b7f86cbf281f77865ebf33aef7ac412",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v1/protocol.json": "0ab928d2217fec7493cd99f47c528a9687f45822fb289709999dec55dfbc28ee",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v1/status.json": "4bffcff3ea0d81e5256c9c23f967189ceed1e0ca4ba5484247bbc102102b1a76",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v1/selection.json": "9369927e48d0ea6cf9d369bade3cdce08e7cad552a27618d3006c47041a74e3a",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/protocol.json": "eae7a8ddb107145140be44574c5388aaec0f3bb8532a31182a881eb9cd6df414",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/status.json": "3e1facd729731c37b327c483e2af830de6e6bc3d7e3774970c3e80def8d18315",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/selection.json": "a31149b87a1a0a736fd3a3d5016ff377a26d07ed40dbf2c2e395a0e781e20911",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_v2/final_comparison.json": "04f5181251b4a39a596ed1dabebe916b2688d26878ea35799557ae966b4dd41d",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_high_pruning_v3/protocol.json": "9c9fb8d0fdb0a7a628234ef3da7223c68b1d2154b097062fbb2883a3e04c18c1",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_high_pruning_v3/status.json": "164ea7fcc84bf2379ec1ec25c122f25c70297c34f224243ea02dca47c775c3b0",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_high_pruning_v3/final_comparison.json": "8d2a60b4269933b392e97346cb9d7609a883bf10f9be88e0e388bfd69c4ccd81",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_high_pruning_v3/recovery_comparison.json": "24a43488cb83acbdf0269319be8383ff57c0e5b0d365aa647c7b536a91a5652a",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_recovery_seeds_v4/protocol.json": "8ce977f1b44a010958b025eae04c2260b7f10280e46a342a128d8f2c812d8a32",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_recovery_seeds_v4/status.json": "6b4965f03581ae02fbc771d7f71160056aaaee4988247b657619f9b1b6d0dc69",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_recovery_seeds_v4/final_comparison.json": "4abfcbca4006c8203560933227f0d7d0acd90ba4165052b29c217d8a84c5461e",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_recovery_seeds_v4/seed_summary.json": "05355d27acad62fc62aebd802dd712a5a4262003baf78df4ec81c3ab45e6a379",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_quantization_v5/protocol.json": "5a7d492849bb4e56c1942b9331f40a53574ff77600a7dcffd577a3ac7463c9af",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_quantization_v5/status.json": "eae1221af634e21d0970f8fb526e33fc1f37ba63c76df379c6145ab943ea0894",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_quantization_v5/comparison.json": "951dfaa090e074c5fc70ba16ceb6244f17a0f920faf7e176218c499bc6d7ad39",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_cnn_pruning_v6/protocol.json": "15d19e7463fb1ae7f246414f20557b4153b561159444e9e234a847f0ec74dc6e",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_cnn_pruning_v6/status.json": "4d6956302bb228c7355e888257fcdebae18cd2aa5b27e1a74aa7dd7b5a4ec79f",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_cnn_pruning_v6/selection.json": "1cec101d164da6a87d0e056afe5ee7409d1a4b398db4f604f13ab3cf2560ab26",
+    "course_projects/ffn_pruning_distillation_short_20261130/reports/run_20261130_cnn_pruning_v6/comparison.json": "50cb3a437f2037b902841d5ec7d4067c42da6912ed8e15aa4b8831070b68946b",
+    "course_projects/structured_ffn_20261215/reference/dtrmt_spec.py": "f3751546ba179e22d3da9cf757e73ac646d3f94b7a4d9b102161a28410f0b2ea",
+    "course_projects/structured_ffn_20261215/reference/eval_sim.py": "6606e9047b6f9be7f3a8aeb12a2393a872657ce22958def559efb86ab969713c",
+    "course_projects/structured_ffn_20261215/reference/eval_worker.py": "952068b98b6d3e2d07f4ffa1dad24b09ae61b59ce8d7ebfe27c5b7295cdaaa69",
+    "course_projects/structured_ffn_20261215/reference/stage2_batch.py": "875f31ad9f159da76d2d786984a3d1322f5ccc9e63417960ce2a31ed588ca334",
+    "course_projects/structured_ffn_20261215/reference/train_stage2.py": "e09d63be07e0b94c23e59ab92fc96a7df6f3b98965b15049473890a4b715df1a",
+    "course_projects/structured_ffn_20261215/inputs/teacher.pt": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+    "course_projects/structured_ffn_20261215/inputs/surprise.npz": "12f99f7c61c6599252d6c2326ac50782077070d279ebc9001601cce7aad38479",
+    "course_projects/structured_ffn_20261215/core.py": "f37ff3ce538feda7addfa261f5bba70fa766d5e39831c8da1b1d0b086feb4b86",
+    "course_projects/structured_ffn_20261215/train.py": "e01994b24621a79239a22c01dff54606173961229d69c7d25f9dba65c956857c",
+    "course_projects/structured_ffn_20261215/evaluate.py": "defc3282ebafa4a092d111872e138e54b37124154fc69446df251852439d1c4b",
+    "course_projects/structured_ffn_20261215/structural.py": "70e960bfc88d1babbe78e96ff7fd2f1f7f19dfab5fb412435f857cf30811385d",
+    "course_projects/structured_ffn_20261215/train_structural.py": "a90204febc55d30b57ecfc18bad592b245de01229006078bac6001e311b991f0",
+    "course_projects/structured_ffn_20261215/evaluate_structural.py": "7eff161ad8801436601f8ab97ea968a19de1eb4965e4f5d0d6ea374a1d11a8c2",
+    "course_projects/structured_ffn_20261215/analyze_structural.py": "f1e7f6508c75aa02772a03c572eb18feb5450eb520d399964738963a487248e4",
+    "course_projects/structured_ffn_20261215/benchmark_structural.py": "25bc0383efa93b8629890fa08527b78a3950f32459b17f6a26b603d9f359f8f4",
+    "course_projects/structured_ffn_20261215/run_structural.py": "a69c9500a621093f0e3c3b506a802ba134b995bc92bc1e3576c97ab690694b56",
+    "course_projects/structured_ffn_20261215/resource_utils.py": "a1b2d08e9aaa9e38095f983b3371355241565e5dd82e81eefa44a6ed12ebfa03",
+    "course_projects/structured_ffn_20261215/resource_utils_v2.py": "66c3a4fadf66d8c3fbe764f3bffe1aa1914114a74f0eed9d00ac51aca842e33e",
+    "course_projects/structured_ffn_20261215/benchmark_structural_v2.py": "872bc8dcb11656afac16db1ca8ea2b8184e2abebd7f43ee9030db8e336c6f7a9",
+    "course_projects/structured_ffn_20261215/run_structural_resume_v2.py": "1ce746929572f5b71c9e073fbc458789069244b30e9d059ff30dc4675b606fa9",
+    "course_projects/structured_ffn_20261215/deployment.py": "a38e08c5c16aea51fc07f1dbeeae6e2d7f80c7ff4d6105f6734f3563ee94f320",
+    "course_projects/structured_ffn_20261215/config.json": "8dbf66d0ed1398fbe781b09105daea0f84933e1b8d626962c58093600b935a3b",
+    "course_projects/structured_ffn_20261215/inputs.json": "1ae3b218c511d146355d472bd3240f1d0404f3548388fa7bbb1d8c2c68dd4c6b",
+    "course_projects/structured_ffn_20261215/reports/main/protocol.json": "ce1b32587bf84bb1696929dcd2fd3f8b9baaeeb074f6084dab8b9ec3c7164a5a",
+    "course_projects/structured_ffn_20261215/reports/main/status.json": "af6c45db8170ac06b7e05b485ef302f1713ee75ceabcee7ca8bc1247a827bdaf",
+    "course_projects/structured_ffn_20261215/reports/main/protocol_resume_v2.json": "1c4657a4e79152a94ac614679caeafa808f51e65d8f28736905947b12a24a37d",
+    "course_projects/structured_ffn_20261215/reports/main/status_resume_v2.json": "533887a11f7042c66de9950daec412a26c78235ccf0fc8b109291bd292a8cb70",
+    "course_projects/structured_ffn_20261215/reports/main/selection.json": "5b55fe2f2ea176e12873f9de3dce8bc9de0221ed9f1f8402cf5d7c4222da57ef",
+    "course_projects/structured_ffn_20261215/reports/main/final_comparison.json": "1e088375476e4f1c070f81ba5f71d72ad7fbe39b54a8cccf4561486eb4dcac48",
+    "course_projects/structured_ffn_20261215/prepared/main/structured_25/model.pt": "f510b916c798e706599b74f99584c97b9067fc7b65ba5d91c4421dfcf35f31e8",
+    "course_projects/structured_ffn_20261215/prepared/main/baseline/model.pt": "d0fc29b3cb1c38d5d4cd42c60b136e56d47bff44ffc307686fee318a54886949",
+    "course_projects/structured_ffn_20261215/evaluations/test_baseline/result.json": "c7a04fc0cc4e380f136ba912329ea8adda74e58a38c74851e89fe12f71a31370",
+    "course_projects/structured_ffn_20261215/evaluations/test_pruned/result.json": "1bf355223613b4be52dbb378922f4c29c08d0b83c295af8b99010206c023293e",
+    "course_projects/structured_ffn_20261215/recovery/ft_s0/model.pt": "94cc75b882f136af59022dd4ec1a46b558a6d969f2d49da8b259497d299f8636",
+    "course_projects/structured_ffn_20261215/recovery/ft_s0/protocol.json": "e3b5c5f95f81f12d626f03f3635eb832d8d7db50b86abf0f0fff63a2cca0cc6b",
+    "course_projects/structured_ffn_20261215/recovery/ft_s0/result.json": "2f44353a31176e9e5b64d73e1dac795f6dcb9b02435950e42ac529e14e0dd0f2",
+    "course_projects/structured_ffn_20261215/evaluations/test_ft/result.json": "716d69386a1f5b0f59aaa240b8b6b363b7fae1887f613a65b0c93b4f572a594b",
+    "course_projects/structured_ffn_20261215/recovery/kd_s0/model.pt": "1cc93b5fe5b6e0e2f96abc6521c4adb35a8bf8c62138e7d9fcffe0bc6ff40ff2",
+    "course_projects/structured_ffn_20261215/recovery/kd_s0/protocol.json": "44cbda0128d02391f324688381a42b4b882b44e4fc4587152d4c98fe6c8c2709",
+    "course_projects/structured_ffn_20261215/recovery/kd_s0/result.json": "55cd2d65576d508fb308ce1ebf36e96c85790726d4c4e922138051a40a847ded",
+    "course_projects/structured_ffn_20261215/evaluations/test_kd/result.json": "e51de7ffe0c9bfc8d8e7c2192630c19274b6a2ef62b0ed9d6f6271e6e462bea3",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/main/pruned_60/model.pt": "ad33cca9ec4f8889164e04cc6da5694651afa2ec296d81e68d1bce00ba0f440b",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/main/baseline/model.pt": "411719f9c957e5b93c47be0e9cf75385416405702041f6be53ee17e121af8f4b",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_v2_test_baseline/result.json": "18192226ab3929a8148dc196024c252db0370acfb7a41aedff22febe16232559",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_v2_test_pruned/result.json": "97fd829b6ffbbef3978eacf60184743a828f9391d331691e8c2f1b0c83a62b5f",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_v2_ft_s0/model.pt": "b236eadeef59cc79c032da13f3e28cc6ab66c87f9eb6dd9a3f9d6ea30d5e7d0e",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_v2_ft_s0/protocol.json": "a11dbe04971c5bd5a8570a99c3c3d90f66555dee9afbc01aeb046a9cb3e5ca2e",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_v2_ft_s0/result.json": "b0cbf2b7d6949cc005285ac87cc2a7a9bb5634844412c8dfc52d6c272741eb6e",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_v2_test_ft/result.json": "351fa3e956d1e2916d9944635b7cd5e6b6306fd85230dfa6bb32f9e7ef6a0d4b",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_v2_kd_s0/model.pt": "bea252894e34aa23b81cb75928c10273b865f2d5e6f58631a06a07cb0b1141fe",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_v2_kd_s0/protocol.json": "99092a24a6b8dd94a48956554ea80b4169ae46636051ada6eedae9e35f3663b8",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_v2_kd_s0/result.json": "1634515cd460b7ba7c76c0000435eddbf579a1ec52b386de74f33397d1af3d71",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_v2_test_kd/result.json": "50f38d0b1a15081fc2d0014e2ac93f9f242aece822e2d9ef10a9c3ccbabb2288",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/run_20261130_cnn_pruning_v6/cnn_90/model.pt": "c772dbffbc4c93207f9d9b0ec116efa7fe098e1e4aa843f8a97d5eccd773a27e",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_baseline/result.json": "108325de57f002419c06b3dc439f75a5485899fc250d6f8a8b7fd5e894dd8058",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_cnn_pruning_v6_test_cnn_90/result.json": "2f622827c713f92201280080889e890113a63619e9beb8222a5e1f3179f480aa",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_cnn_pruning_v6_ft/model.pt": "510c843b123f0afcc95bd50e55483bcdd49f3c44884493bfd278b73219fc1928",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_cnn_pruning_v6_ft/protocol.json": "2661c25cf4ee53ac75eb3e2e99f25dfceeb554f9637d75de1372e32520e36c6b",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_cnn_pruning_v6_ft/result.json": "562a8fe22030aa039aa817374b34f0450e6f6dae9249c62ded9718406724c6fd",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_cnn_pruning_v6_test_ft/result.json": "7591f863361fe1ac47bed7b89b533dcceee299790083ea4a899dd6a53b23c0f6",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_cnn_pruning_v6_kd/model.pt": "7d5d232f1d928d709cd5fe8558998a8c31eda5a8dacec1e3e9c8d10308c3d2d9",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_cnn_pruning_v6_kd/protocol.json": "5cc4ddfb2f18e3566228aee6e963734ab442699e03e77050b2a7cf83842484f3",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_cnn_pruning_v6_kd/result.json": "69c3a352b80cfba6834a22b8731b5382d5249972f57c4818ac3b0684a26b4e7a",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_cnn_pruning_v6_test_kd/result.json": "760bfbd8ded06e27afe323df90684fcb1572fc62a16638a5964c3c9bb3e59f21",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/extended_v2/pruned_70/model.pt": "da6d690dc9c1eeafc8a8af6affe8471fd180cb7f6a5de07cc73d098212de2333",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p70_pruned/result.json": "9e25c6b53c544bce8061d892b292f63c6b9c8e989167ce8b0ab826831fa3be0e",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p70_ft_s0/model.pt": "802edaee2789b08f2537532940e37cdcc6ee40806549d8d91e9aa633c0e0fd81",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p70_ft_s0/protocol.json": "eebe7553cc7e78533bebf08baee0ab0ca18e47281fca33367e1292f245d9ff0e",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p70_ft_s0/result.json": "d538cb0443f82196c5a1c43caf524bfb6841394d4beada2f52070849cb4f2cea",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p70_ft/result.json": "0037ba81d51472acb744c3ef0f143c10a7c8138bea6630ffe020d302c2e9fae4",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_ft_s1/model.pt": "9fa816b5e337b8e157080c32455899bbe6dd2bb56c25040e5cc95397a53179c1",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_ft_s1/protocol.json": "8ad99609e5c0cb4a906a89dc58d25dd2f440eee5f90d07965445f42cf0d8a5ad",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_ft_s1/result.json": "80e2ba99ad48ebc7b50e18e4124ece1f2ce464b569d7b509b8fee623d403ed7c",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p70_ft_s1/result.json": "5bd5f35db514f2afb2ec037b70654ea19ac3924704967e1d6f4f92bdbc57c2a6",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_ft_s2/model.pt": "d5b1c7dcbaa84044c1f01c1de818710fc66ef94540dace2f3a25e3e28a255166",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_ft_s2/protocol.json": "6df1aed740020e59d488bd7cfabdcf343c0abc787fd757708a263f28e92bd025",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_ft_s2/result.json": "673e4222d1dd2e64c634af082e8040861c264c945d9ae8c1845360ccadfcf305",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p70_ft_s2/result.json": "cc54368d6a1f113d323b400e2ee45cfbdd213b5ea6b40a07b28ba7703320a920",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p70_kd_s0/model.pt": "58bc570e9067b41bc8ccdd181cab67ab94dba39d603496776c383f0e95320047",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p70_kd_s0/protocol.json": "4a120be60737c7e13084360fa61cf512041125b34ae370d8b02fe54fdecef6d8",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p70_kd_s0/result.json": "aac78a928f91019278f78342557e6f0c22ab24e0cbb983b32a9ad6be25ed540e",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p70_kd/result.json": "5f1d8e3bd11a804c16fc7326dcf7f48109ea2e7cf9f5049c6f68dc5d092628e9",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_kd_s1/model.pt": "df7530cf105555a630a9715eb21837ab4b04ff40297413d7d8426966c7872ff9",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_kd_s1/protocol.json": "eb48b3f1b8c8b78750a9689b76b43139e55b6f1cf1c1ac6807c167588a8b646b",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_kd_s1/result.json": "cde87828cca5eaec45ac3958c6c96768c051d44c7e1fdec0963731ccdf0e7a2b",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p70_kd_s1/result.json": "107467b81fd5609213054429803cc3b7024191e8b6c23288f139415d22df091e",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_kd_s2/model.pt": "defb6435ec840514b28ae3edd20f300b3fdc45eae5260cd18cf754151f18c422",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_kd_s2/protocol.json": "8d704309879190817211615602f9387a404edc1acd5668170431e3ef4db63a2e",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p70_kd_s2/result.json": "e3b642b03a24830292a1831aa1fd47d919a088712f582a9c242ef520463b4b87",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p70_kd_s2/result.json": "b9dd1c0bfe8c581484123d8ab529cb7302c939458b4f9f795ee5b7617011361a",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/extended_v2/pruned_80/model.pt": "ee83f31db7e3eb9310e7d07944b3a028f4e43c50e08beaf68df0b61c80aaa2be",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p80_pruned/result.json": "e163a59b44e8fe8b86234ebd145861c2e085484eabc3025172bbe462ac5fb44d",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p80_ft_s0/model.pt": "4f6d8072c4b40b32cbf1ce8daf70d94e0584299c44504758d6a5b95673f55ce1",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p80_ft_s0/protocol.json": "be5ae53bec0ab1a6bf233c49fa681b188810998e40a1d4a3a95b7da5869baab8",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p80_ft_s0/result.json": "3095ee4188cc1e506420459280c2904b5df36cdeef6cabc09fdf136b8cc3c284",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p80_ft/result.json": "bfcfda80b1e3c80e36f935f04b22f91bcbaedd77992291c7d304e71f3eb17650",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_ft_s1/model.pt": "08e93ce7a303d533a169a025224bf933702e405065b73838f287f7eccfd90913",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_ft_s1/protocol.json": "c2eff34711a5cff636e333dc564519a3864d47e019db2723be25a966147f1eb3",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_ft_s1/result.json": "ea115195cb90be2ed466e95c81f6ab38179471e7eb8f7b31fc5867dc6d736888",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p80_ft_s1/result.json": "fdcb70975120e5ff12f7736feab79ba534c72e8434fc658ad451231c05d6bb95",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_ft_s2/model.pt": "5334ad7e441b4633e4d21f27ba3378e76ccfd0b0bf6db31f51854ba87c49f2ba",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_ft_s2/protocol.json": "b1ef154197bb8fdf230f1442fccf8398a43360c9c65688dd92c0ebace9dabf4c",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_ft_s2/result.json": "42c3215a73ae9d7a2e17076c095c77c8418e8b5ce0abe5d5a9b6917bdaea8d7b",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p80_ft_s2/result.json": "5ceee37faf64383a577e6a6571880ad24dd41a9b6cd015154fc0367719f766e5",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p80_kd_s0/model.pt": "3c6b341dc3638c1088e93d77f643685cbbe6e0700f70fb028245b9e47ceb87f8",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p80_kd_s0/protocol.json": "70772122c7747315f08bd2df371255a2fca6d89842ec369f8000cd705eb408cb",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p80_kd_s0/result.json": "ba6789f041650912db15c0a17393f37c1f6317d419692a138aae129a9f58bceb",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p80_kd/result.json": "38ea9783654c74cf3d13003d5fe816db55660bd163dbf0a87ac454a339d4438d",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_kd_s1/model.pt": "cc12005fc300b829d9fcee651ff825f5e91969ecbc526c869d6818e6a3a5cf26",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_kd_s1/protocol.json": "54c4d071dee2bd7be70e6677eaec400d90e422825b721c85ca4fabffa0d10330",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_kd_s1/result.json": "5a2e1ebd0ab57bb61911c75317b31e1067d91901044c40c1f241fc05f9ec99fc",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p80_kd_s1/result.json": "92bc9e73961799456c575b4b269f61bdb4f9ee12dccc74e1d961ad832ed906a9",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_kd_s2/model.pt": "c546fd46c994e2178d898b732807b5d45ad27a7665341ccac79e6938f7675805",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_kd_s2/protocol.json": "2a2e314f4f312c8649ca64c8efe0911aa9034b75a36b492a9e28b45a85d6e72f",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p80_kd_s2/result.json": "16ec70d6ce954451351c69dcf742ebfab59039e619293ae869ad399b5623ccf6",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p80_kd_s2/result.json": "43ca5fb8e5d3300c05ab6f3fa471c7fddb5b578edd33e483a8100cf4a2060c11",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/extended_v2/pruned_90/model.pt": "8a7d1c7dce7a605024f2a92135c32a16fcaad244a2f4e309046adc208fd513a0",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p90_pruned/result.json": "fdbfc4c1ef13f82c72fae8f98e96d68deac91785bfa0988591330f63aeee663c",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p90_ft_s0/model.pt": "75252b27f429920b3aa028d48f2dec6ebe96c0b3bd640f09de2e2b3b4b453151",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p90_ft_s0/protocol.json": "8cc7e725f76cd07ae256b44832024b555b7041369728a992895d96d0e95894b5",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p90_ft_s0/result.json": "2f3a63255004b7f3eb8588798cd4755c014024ac49f23f887520d84a61556e24",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p90_ft/result.json": "bdcbf7e4a6ab77557f3d91f5275183696635e1a75bf02b1e324e085bc86a89b9",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_ft_s1/model.pt": "d48747724e645681a2603fcefd104a6a3f3c90601141d61eb1f25c9d9e957d58",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_ft_s1/protocol.json": "ddc5f9a33dc9d67d2f406553d2bdbb4cf3ef13529a6c761fca3986fd2957aa24",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_ft_s1/result.json": "9eb1607fa300294c1c55b4d03195d3cf8bc59b8cf639ccf238999d76c67b08b5",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p90_ft_s1/result.json": "df4f9356392c26066560b0867bd7a30cc54b05a4e2137bb80dc93c49b36536d8",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_ft_s2/model.pt": "e355ac30d8da7e79910a93008387f675e7074cfc413438d4d0c9fdc1755d9011",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_ft_s2/protocol.json": "766af05b1966318622169d0d77dabd9c633a1350e13615de485af5194efb181f",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_ft_s2/result.json": "a4522b40eaa8361577697d069992204e5b6679bb4918677f8dfd06439561ad4c",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p90_ft_s2/result.json": "ee72f163b482b75687e1b2fd4aac320dafabcc0c71d4fc412fe73dc8cf188600",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p90_kd_s0/model.pt": "8aa91929bd7da94e915dfb83faa69178e8ff931508e7d8654157f0f26f26be68",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p90_kd_s0/protocol.json": "1e18a3f220e07884e88e4efec5184bafcb08171c77ddb3982d3c348ded8e806d",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_high_pruning_v3_p90_kd_s0/result.json": "766826606c32f69fad24cc683bff3edfb8d62fddba465c6930c6ed30fe9f4bc0",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_high_pruning_v3_test_p90_kd/result.json": "45aaf5b95cdc675773a145c20496bf54b880541b66a86c3d09196a1803750c43",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_kd_s1/model.pt": "64cf47b2fcaa2bfcb6a20142227196e4dbb381c7f7592a7ff0ac4668f207675a",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_kd_s1/protocol.json": "d5ecbb779d7a04ca8ba56bf88c4ff7008de856957ae78205f54ca635a3fa8c3a",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_kd_s1/result.json": "187a4ce8e121d87f24a42e97f08d4d40cba954119ed9a44a8911f650cc253e4c",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p90_kd_s1/result.json": "a42553ed0007f6e2c69575d9d95f1cb908fc739d3b6067306c98a1470dcd6004",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_kd_s2/model.pt": "3b8b89aa213de2c4695c3f695bc5db1502ce42342f06332e844d200792d5b540",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_kd_s2/protocol.json": "85a79840a97d2c9b46a571d3e0a2ce4a7f950a8412a64932de5d70bfd87b73d0",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/run_20261130_recovery_seeds_v4_p90_kd_s2/result.json": "b9ce2e3a257a54bf42807453ad341ae26d297caa6e166b33a1f2091d6cb7a72f",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/run_20261130_recovery_seeds_v4_test_p90_kd_s2/result.json": "10577a9d3883c67cd906372918c170eae9b9752c283b510d9e5878e5cc57b793",
+    "course_projects/recovery_three_seeds_20261215/run.py": "679449ca5580491d973c2e0c96fe2e5aad93bde29a8b29e5fd240a1257ccaa18",
+    "course_projects/recovery_three_seeds_20261215/analyze.py": "8faadb2887a09894ee57b7fb2eeffd7dbbe761434d2f079bec0c467f63c4f20a",
+    "course_projects/recovery_three_seeds_20261215/protocol.json": "c188765242139c4d566ee13370f9d9f342acefe943acc541e2eaf73f550f277d",
+    "course_projects/recovery_three_seeds_20261215/launch.json": "047665c859282847723ae1cd0fb43f19d74cebe825a7c82aa1d7cc8d0aacc1be",
+    "course_projects/recovery_three_seeds_20261215/benchmark.py": "6233c49e259000e903c358b8e9833428ca50cd0f303ff12675e3e2dc0f73ba54",
+    "course_projects/recovery_three_seeds_20261215/status.json": "bfb34f1ee44c57454534e80cd917f5cc7f48787b4e0cc71067e82e66bc8e53be",
+    "course_projects/recovery_three_seeds_20261215/run_resources.py": "ec78f993704d4bb349e3b74d882cdc2815565f7c9d425b03eac47eb25c7ff22d",
+    "course_projects/recovery_three_seeds_20261215/resources_protocol.json": "dc8597e965e67e6443a18bb4e9e7d624b6184be9c058fd09b68cbc7964f47d59",
+    "course_projects/recovery_three_seeds_20261215/summary_structural_ffn25.json": "e99499f0dd44c99fc2eb3be4475c27d8ff22fc9bd55425315b2dcf36fe13f480",
+    "course_projects/recovery_three_seeds_20261215/resources_status.json": "cb9d1395a7d9a08ff436ae3fed151711e72785c0199c7f9b8e79e51f52b4f7be",
+    "course_projects/recovery_three_seeds_20261215/summary_structural_ffn25.txt": "f959930379b4e625c57107ce141ffe6fec564fb87ed832fbb5e22a6d99b8406d",
+    "course_projects/recovery_three_seeds_20261215/summary_unstructured_ffn60.json": "10aa0bdae4b77b0ad24449dbc2ea2c8e9709bd3348b305d931f01d4a77d71770",
+    "course_projects/recovery_three_seeds_20261215/summary_unstructured_ffn60.txt": "68df83ee4d0a519bf0b303dbce48de8cad2fc0f11c8a7ed96469a5ceb46e3c51",
+    "course_projects/recovery_three_seeds_20261215/summary_unstructured_cnn90.json": "86e598252484b56196bc98be4ede3aaf4231f44f21d2fecf2f24611a7655c939",
+    "course_projects/recovery_three_seeds_20261215/summary_unstructured_cnn90.txt": "f061cb5cd57a4ddeada96f26b019241aea9ab7af3a5abc0966706ab323f597b8",
+    "course_projects/recovery_three_seeds_20261215/summary.json": "8fb904e26f531637b998f539549deb4200eecf304048e0e380e6541c801847fd",
+    "course_projects/recovery_three_seeds_20261215/summary.txt": "7e4d23caa9d952a4efae8a3b9146a4aa0881d902462217474799f05d44e9be37",
+    "course_projects/recovery_three_seeds_20261215/resources.json": "34eaf443fe56ffcb5bd26d7bb0808501b32b605b609fc5ce57cadc1b5bbdf83d",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_ft_s1/model.pt": "edc180b7dd210269b2855bda75e70fe5feae910a7086c490cf3f65a66aef3c33",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_ft_s1/protocol.json": "e6e94fb35b1e294198ef08cd08e928df08c2d1eba6c1a83f25ebe9ecb35dd8d1",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_ft_s1/result.json": "352df4948f95415efb0ab714c91c3a9f2488ef8103c9be939fed9234c6776908",
+    "course_projects/structured_ffn_20261215/evaluations/three_seeds_20261215_structural_ffn25_ft_s1/result.json": "c6d79b797665978f8e3f6ce00f040201f5179480198baf4cc22127391f058d43",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_ft_s2/model.pt": "bf60bab14feb0f041742684353ffe29cb8eb2789a1abe0845def67782d54bce4",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_ft_s2/protocol.json": "246f004366a2295db91636b5c506adf361bb87888f091ec64dc9854de0c73220",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_ft_s2/result.json": "ced5c3e55ab7dbfbd422d36b07e1f507c68df92a823d2d40af83b4b628ae730b",
+    "course_projects/structured_ffn_20261215/evaluations/three_seeds_20261215_structural_ffn25_ft_s2/result.json": "be207fe6cdcc87d54e75754b7914a97c667ba4fbbb0679ebc9a6ed60e5798dd9",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_kd_s1/model.pt": "dd7c84cec2bf43d99b15c77df0896bfd717be65d144965bff39365ebde0b6e39",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_kd_s1/protocol.json": "b528bc1febf742cf2729bf60b50b937f589dcbcfe0bfd552f5fda0e0300fe80e",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_kd_s1/result.json": "2b6ed48c88d619aaf9fadf33dcd0f8e81161ae90ae9a1798dd72a21193e43fcb",
+    "course_projects/structured_ffn_20261215/evaluations/three_seeds_20261215_structural_ffn25_kd_s1/result.json": "ba29b6d687efaa6f2db42b4b32e078db643124c432298588c60da419a7724d00",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_kd_s2/model.pt": "38cd722fd0536ab935db41e62b8d72364fa2db48e0c4a7b0d1db9440901b8030",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_kd_s2/protocol.json": "9ef0cb3525777c0d69cc800e3831288a6632a3fbee43616d1a86ad0cce4c8aa1",
+    "course_projects/structured_ffn_20261215/recovery/three_seeds_20261215_structural_ffn25_kd_s2/result.json": "0a014d52341cfa9823d0e87d6d1031724b0bb26feb4dca4e82fd9205252a625a",
+    "course_projects/structured_ffn_20261215/evaluations/three_seeds_20261215_structural_ffn25_kd_s2/result.json": "cb7c6b21ea2fd088a0a81d8be28c0dd61c3c33fc0dcf955ae60373ea6fb9bfd7",
+    "course_projects/structured_ffn_20261215/prepared/main/structured_50/model.pt": "1cef207f2ad89669248a6702917ee8eadcb50dcfaaedd1f484d382f61d3115cc",
+    "course_projects/structured_ffn_20261215/prepared/main/structured_75/model.pt": "417eaa250749c5952b9b6c6d7f8d76bbeb0ffa77105fb3f690dfd769c072bf6a",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_ft_s1/model.pt": "d96e3ab1f96d88bc5fe8214aa5f460f00012d46c512602e17331db4bb0288735",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_ft_s1/protocol.json": "fd9703f089922ccdd13ec91a241e0307f16d44d5e9e3740061d7a9508880dce7",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_ft_s1/result.json": "8e4937a9e94ee1206aec39c6458126f067496572841963226a42fa152ee068f2",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/three_seeds_20261215_unstructured_ffn60_ft_s1/result.json": "bad14c391be36e7205071fd9858adac99dee4b7bf6acaa023ea812fe85e7062d",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_ft_s2/model.pt": "d39721d449ed7e8ef643c4b547addaad0b7d2fef112a9ef7fb364a2b9fc05440",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_ft_s2/protocol.json": "3f15205dcb1e9181b878cbced9413b10a60e9292bb801135ff51e1da4c3a3dc6",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_ft_s2/result.json": "8c08650e198f39a617a12f3b338a842c856593a05fb41ceae6d5c22b5327548a",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/three_seeds_20261215_unstructured_ffn60_ft_s2/result.json": "3ee3a4ca2a1f215225cc862399035bd9977f42b05fa7fb0d5f8cf2d282e1a3ba",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_kd_s1/model.pt": "1a5ce55dfd471f950c20b717f5f9225b04f5910859df60338aab6bcdae0b39b4",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_kd_s1/protocol.json": "e28ac0efb013f259e07d3081ff6b2b2bbcd6abb29079043c304471a722a68ded",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_kd_s1/result.json": "af019bc022c18fe6049e913c51db66aa8f170fb1f149f18b00c7031eac97f861",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/three_seeds_20261215_unstructured_ffn60_kd_s1/result.json": "fa17362b5001909a7b591a8efa2fa1c274bd48de32589edad53e1f4988d6a30a",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_kd_s2/model.pt": "b7549b6c715509cf37b2d12f5c51e2bc18870a63aa9b9f37ac76ab4fdd23dcad",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_kd_s2/protocol.json": "11e1ee277fa4425b1e4d71a964ad4f661b7a369102cb57d1ddcec49b05ea2cfb",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_ffn60_kd_s2/result.json": "ea4a87e1f88a81df5aa55144844edc35a5b72b461e7ea10bced44e14db271fcc",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/three_seeds_20261215_unstructured_ffn60_kd_s2/result.json": "b33b4a314dbc7653527006973418430582435901e4c9f604aa69ea6aabc507dd",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_ft_s1/model.pt": "e0c0aa9dbd2f0b6d2a50db47bed9f3b5c629a595f060e0b653a4707e6d7018ad",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_ft_s1/protocol.json": "756664a7dcd7bcea180ab6f7be9fc23ec8ad77e943a891b4553128d2091e87f8",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_ft_s1/result.json": "91c1a2ca2b67464f50473ca570435e9e58f578e50c5ab305c910ded6b49d5e45",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/three_seeds_20261215_unstructured_cnn90_ft_s1/result.json": "7129293e21f845193f7f70bc99aa54b5616b18bf894924a2918378765b724b30",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_ft_s2/model.pt": "5d9a3190a8a8506ea3b165064d5dc533a5fc98469fc559aa803c5a9496ea84b9",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_ft_s2/protocol.json": "527318d0c6ae7bf5a3600086b3e6b605200974f6d17d507703ad8813f6a0e266",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_ft_s2/result.json": "68773b3f1d7c571ee7d0f2c92eed33d7fcdb07b596fc18c9584c68050c1e36b1",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/three_seeds_20261215_unstructured_cnn90_ft_s2/result.json": "e1774d2ad531853ca06c01882af702a8962a6c52b033461433cf4521b7c1c11b",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_kd_s1/model.pt": "5fbb2f746f54e897ec8e5da15dd46fb9b295af5ce5f8e9ac91e530c5459ebe00",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_kd_s1/protocol.json": "676e5d272c324b75d5b13a9c2bef380d116c6c1fdd31819995ad3e7cafcdf321",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_kd_s1/result.json": "bd395a1969f13ad2b64abf433482d7ab6339874a6191468104a8484313f247fe",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/three_seeds_20261215_unstructured_cnn90_kd_s1/result.json": "ff6b1a3db51b63c1914bc4e284b93e14b7aa716df20d47fdc56285fccb161adc",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_kd_s2/model.pt": "1b6022a497365dc892890ff4ccb28ad873b3c56f329967e13734ce7884509050",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_kd_s2/protocol.json": "96d5175e4686b9a13e0dd0cc60b1f30376ae45131eae27873b32cdf4eb360e60",
+    "course_projects/ffn_pruning_distillation_short_20261130/recovery/three_seeds_20261215_unstructured_cnn90_kd_s2/result.json": "282d01c0a1282e9d79050bed16e9238a61f3d71b6efd2e0c4d7c086531db1247",
+    "course_projects/ffn_pruning_distillation_short_20261130/evaluations/three_seeds_20261215_unstructured_cnn90_kd_s2/result.json": "eac9cdb23d7c2a78223391fd3893daebe636579f2898fc3e4f125176825a4582",
+    "course_projects/structural_levels_three_seeds_20261216/run.py": "99ffc01a6ff2da07fb3de34378c231e80870b3443509fb2038f31e54d3748094",
+    "course_projects/structural_levels_three_seeds_20261216/analyze.py": "1fbb1c397f477a491d289d18189180077b1fd02fa821397a7a0f24a2328bb5d2",
+    "course_projects/structural_levels_three_seeds_20261216/benchmark.py": "b1acad24f3d1f21f2c34a26f94275ce310bc8ec200c77d5e18f41a194db2b739",
+    "course_projects/structural_levels_three_seeds_20261216/run_resources.py": "11c79cb81efa106c776e1e730d0ac293a5b35f3d67800664ecbb5d4697c795ee",
+    "course_projects/structural_levels_three_seeds_20261216/protocol.json": "9ec6ab542580c6d5b928e543cdf88371e07fe1bc75a6adf218dfed9d5024fa0c",
+    "course_projects/structural_levels_three_seeds_20261216/resources_protocol.json": "9fb4711cce691146f49a6e37a03133b80447b1637847eb85ee66970dea42ab71",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/main/pruned_20/model.pt": "c98ebdddec43154acce463ba8c454b70a6e7116048f7036c199edbdb0af033bf",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/main/pruned_40/model.pt": "efd4157375763fbde2651c7c0bf65215dc843cde0f3b886101df1ecb87f1a86c",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/run_20261130_cnn_pruning_v6/cnn_70/model.pt": "a836b1324508fa85c3602f3d5aa7120deafaff46f0c3b9aa29a0935e148e249e",
+    "course_projects/ffn_pruning_distillation_short_20261130/prepared/run_20261130_cnn_pruning_v6/cnn_80/model.pt": "34e24e50c5372975b3a4235b34663fbe4ff0158c7d447d79d8568321f3f2540f",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s0/model.pt": "448d1d1944f68fa3feaa1c13f8643ca8ddda62608fa1feda177bf043891211e0",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s0/result.json": "142879d35747eba1abbcedc29af7405fe31681d5be168c7d09ec475563be8df7",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s0/protocol.json": "0f61f0e0a2e02ed459316fee69225441fa5c8033b3e65f602a8553c39863dd7a",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s1/model.pt": "21e317a6271a9d766bb6cb792f02fa33a2620d6a39f87b30ebd87993b0d0eb3e",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s1/result.json": "7a21c8d98879b26f5f722d3ccd39e02eb7bdb254715a7d0f63d2990cd6ff32a2",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s1/protocol.json": "11d0318bf71f043735c1858399c0833b64167a8080baba9a319a543faba77eff",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s2/model.pt": "31b46b09ca9c29977a2091dbf41b4363b7af59632d1766c797724725fa3ee494",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s2/result.json": "b314c0f583bb8e6c11e4b6cc67a61d94b2cbbe8afa936a8547a587518aab89d9",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_ft_s2/protocol.json": "411790aaecdcdf43ed02bece52fdb6cbe072b1af17a0598e6d3afa687d059211",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_kd_s0/model.pt": "0cc894f8698f4c98707a8d64b6d9bab7e1d937495fd17c2adb3999ed79f19b3a",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_kd_s0/result.json": "9d60eff01f01d80c17e95c5be3514a08c3c59dd7f2fe69fd906223466572683d",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_kd_s0/protocol.json": "18867993c9952e37e3f8d649ca8ddf5c3622f253a4f99b3e689636a55152d9ff",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_kd_s1/model.pt": "656889cb46bb677fd46102d71d1bc16ef9454fbe2e5ad3387b3a28ca3463832f",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_kd_s1/result.json": "13f8d2a71e0de0f5628af340ddf0b4f63f31d3f5b54bf2c6bff3f6e6d06b6e4b",
+    "course_projects/structured_ffn_20261215/recovery/structural_levels_20261216_structural_ffn50_kd_s1/protocol.json": "70fce850f4bffeafd789be55c017cf10e33f8e6363b9b18362f684e3a8873bca",
+    "course_projects/matched_pruning_grid_20261216_v2/core.py": "f37ff3ce538feda7addfa261f5bba70fa766d5e39831c8da1b1d0b086feb4b86",
+    "course_projects/matched_pruning_grid_20261216_v2/train.py": "e01994b24621a79239a22c01dff54606173961229d69c7d25f9dba65c956857c",
+    "course_projects/matched_pruning_grid_20261216_v2/evaluate.py": "defc3282ebafa4a092d111872e138e54b37124154fc69446df251852439d1c4b",
+    "course_projects/matched_pruning_grid_20261216_v2/resource_utils_v2.py": "66c3a4fadf66d8c3fbe764f3bffe1aa1914114a74f0eed9d00ac51aca842e33e",
+    "course_projects/matched_pruning_grid_20261216_v2/inputs/teacher.pt": "77e5140d9c6eafc7f5fee94e0b0ea6ceb8f143e7f9fd09ba43552063dcc3d7c4",
+    "course_projects/matched_pruning_grid_20261216_v2/inputs/surprise.npz": "12f99f7c61c6599252d6c2326ac50782077070d279ebc9001601cce7aad38479",
+    "course_projects/matched_pruning_grid_20261216_v2/reference/dtrmt_spec.py": "f3751546ba179e22d3da9cf757e73ac646d3f94b7a4d9b102161a28410f0b2ea",
+    "course_projects/matched_pruning_grid_20261216_v2/reference/stage2_batch.py": "875f31ad9f159da76d2d786984a3d1322f5ccc9e63417960ce2a31ed588ca334",
+    "course_projects/matched_pruning_grid_20261216_v2/reference/train_stage2.py": "e09d63be07e0b94c23e59ab92fc96a7df6f3b98965b15049473890a4b715df1a",
+    "course_projects/matched_pruning_grid_20261216_v2/reference/eval_sim.py": "6606e9047b6f9be7f3a8aeb12a2393a872657ce22958def559efb86ab969713c",
+    "course_projects/matched_pruning_grid_20261216_v2/reference/eval_worker.py": "952068b98b6d3e2d07f4ffa1dad24b09ae61b59ce8d7ebfe27c5b7295cdaaa69",
+    "course_projects/matched_pruning_grid_20261216_v2/analyze.py": "ad55c9fd6fe6356729c494a417d923e958baa284f88ec8c2abb5cad1a7874f74",
+    "course_projects/matched_pruning_grid_20261216_v2/benchmark.py": "41cb2e7933521ae0016a866c88bb6ee7be10517e8a34e81fc68044d4582cf31f",
+    "course_projects/matched_pruning_grid_20261216_v2/compact.py": "b9c0570d6259219c92af74dbe558cb45ed544b95bf9c8e9a5693cbd4a26b34ac",
+    "course_projects/matched_pruning_grid_20261216_v2/evaluate_compact.py": "a5443e349b861c40c300f71c88ece78e32266cd85aa3e3de3a72e4a43b99d775",
+    "course_projects/matched_pruning_grid_20261216_v2/preflight.py": "f9ee3ceec745dcba60ef14b56aa47813bfa9e23770eeccbdc64dce545566572b",
+    "course_projects/matched_pruning_grid_20261216_v2/report.py": "bbcf13a1e3d79fa605405e2fb03693b83c276c31d9afc22132b723dbe17c604a",
+    "course_projects/matched_pruning_grid_20261216_v2/run.py": "8853f3c63e338706f2823e87e51331a1869b0f54c280ec0f8e218ca6850d53fe",
+    "course_projects/matched_pruning_grid_20261216_v2/train_compact.py": "72a5df7cbb2fe57522d60cf14206777d9d3c075551681af72e43ef9cf4d64f05",
+    "course_projects/matched_pruning_grid_20261216_v2/config.json": "836de94172c7a219684320b2872af3cca3b1087fea97cb8b41771f481c9e0dd6",
+    "course_projects/matched_pruning_grid_20261216_v2/inputs.json": "70c7a67928332c1e9505bbba1b52225a41aba1ea94980db3cd1d933a66be1955"
+  },
+  "data_stat": {
+    "EXTERNAL_DATA/data2500/npy/rgb.npy": {
+      "bytes": 6144000128,
+      "mtime_ns": 1794348255277860312
+    },
+    "EXTERNAL_DATA/data2500/npy/proprio.npy": {
+      "bytes": 1750128,
+      "mtime_ns": 1794348255286860226
+    },
+    "EXTERNAL_DATA/data2500/npy/action.npy": {
+      "bytes": 1750128,
+      "mtime_ns": 1794348255289860395
+    },
+    "EXTERNAL_DATA/data2500/npy/length.npy": {
+      "bytes": 10128,
+      "mtime_ns": 1794348255292861337
+    },
+    "EXTERNAL_DATA/data2500/npy/cue_color.npy": {
+      "bytes": 10128,
+      "mtime_ns": 1794348255293860757
+    },
+    "EXTERNAL_DATA/data2500/npy/manip_start.npy": {
+      "bytes": 10128,
+      "mtime_ns": 1794348255295860482
+    }
+  },
+  "dependencies": [
+    "course_projects/structural_levels_three_seeds_20261216/status.json",
+    "course_projects/structural_levels_three_seeds_20261216/resources_status.json",
+    "course_projects/matched_pruning_grid_20261216_v2/preflight/status.json"
+  ],
+  "new_training_runs": 78,
+  "new_test_rollouts": 28800,
+  "recovery_seeds": [
+    0,
+    1,
+    2
+  ],
+  "updates": 5000,
+  "lr": 0.0001,
+  "batch": 16,
+  "kd_weight": 1,
+  "teacher_training_seed": 0,
+  "ffn_levels": [
+    20,
+    40,
+    60,
+    70,
+    80,
+    90
+  ],
+  "cnn_projection_levels": [
+    70,
+    80,
+    90
+  ],
+  "supplemental_structural_levels": [
+    25,
+    50,
+    75
+  ],
+  "expected_resource_models": 148,
+  "resource_steps_per_checkpoint_device": 936,
+  "common_primary_test": {
+    "start_seed": 2030115000,
+    "episodes": 300
+  },
+  "seed_policy": "Fresh recovery per seed from same independently pruned original teacher; same schedules for FT/KD, independent frozen teacher memory. No warm starts between arms, seeds, components or levels.",
+  "selection_policy": "All levels fixed before results.5000updates for every full recovery; no hyperparameter tuning or checkpoint selection from comparison scenes.",
+  "scene_policy": "All primary structural/unstructured FFN and CNN comparisons share300historical high-pruning scenes. Re-evaluate existing unstructured60 recoveries to match this set. Supplemental25/50/75 keep their original300scenes and are labeled separately.",
+  "percent_policy": "Structural: nominal percentage of hidden neurons, keep=floor(width*(100-p)/100); record exact widths/fractions. Unstructured: percentage of individual weights. Equal nominal percentages do not mean equal removed parameter counts.",
+  "cnn_scope": "Only cnn.7 output neurons: remove its rows/bias and matching top/wrist input columns; both cameras share retained indices. Convolution shapes and DT-RMT token width remain unchanged.",
+  "max_simulator_workers": 2,
+  "no_automatic_retries": true,
+  "no_source_edits": true,
+  "no_package_changes": true,
+  "no_dataset_copy": true,
+  "disk_free_bytes_at_launch": 170535682048
+}

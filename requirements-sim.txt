@@ -1,0 +1,14 @@
+-r requirements.txt
+gymnasium==0.29.1
+mani-skill==3.0.0b15
+sapien==3.0.0b1
+transforms3d==0.4.2
+scipy==1.13.1
+Pillow==11.1.0
+opencv-python==4.10.0.84
+h5py==3.13.0
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+matplotlib==3.9.2
+tqdm==4.66.5
+mikasa-robo-suite @ git+https://github.com/CognitiveAISystems/MIKASA-Robo.git@509b875f3d207c287497c0a897661062de928bb0

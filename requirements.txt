@@ -1,0 +1,3 @@
+# Linux, Python 3.9.21. Install the matching CUDA or CPU torch wheel first.
+numpy==1.23.5
+torch==2.2.1

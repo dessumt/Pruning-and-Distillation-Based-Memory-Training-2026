@@ -1,0 +1,28 @@
+{
+  "status": "complete_verified",
+  "archive_sha256": "75494d398991e67901f3eb23a8d2adff64fc732f079b4110596895d727d0c716",
+  "verified_files": 50692,
+  "verified_source_bytes": 5126211956,
+  "archive_bytes": 1002406982,
+  "project_folders": [
+    "ffn_pruning_distillation_short_20261130",
+    "structured_ffn_20261215",
+    "recovery_three_seeds_20261215",
+    "structural_levels_three_seeds_20261216",
+    "matched_pruning_grid_20261216_v2"
+  ],
+  "snapshot_date": "2026-12-20",
+  "checkpoints_included": false,
+  "quantization_included": false,
+  "full_frame_traces_in_local_archive": true,
+  "full_frame_traces_in_git": false,
+  "original_snapshot_files_matched_to_fresh_server_archive": 848,
+  "git_publication": {
+    "working_python_files": 19,
+    "test_python_files": 1,
+    "historical_code_copies": false,
+    "stdout_logs": false,
+    "per_step_training_logs": false,
+    "evaluation_results_consolidated": true
+  }
+}

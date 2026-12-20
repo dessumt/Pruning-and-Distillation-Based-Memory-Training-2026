@@ -1,0 +1,557 @@
+{
+  "python": "3.9.21 (main, Dec 11 2024, 16:24:11) \n[GCC 11.2.0]",
+  "key_packages": {
+    "torch": "2.2.1",
+    "numpy": "1.23.5",
+    "gymnasium": "0.29.1",
+    "mani-skill": "3.0.0b15",
+    "sapien": "3.0.0b1",
+    "transforms3d": "0.4.2",
+    "scipy": "1.13.1",
+    "Pillow": "11.1.0",
+    "opencv-python": "4.10.0.84",
+    "h5py": "3.13.0",
+    "tqdm": "4.66.5",
+    "transformers": "4.44.2",
+    "imageio": "2.37.0",
+    "imageio-ffmpeg": "0.6.0",
+    "matplotlib": "3.9.2"
+  },
+  "mikasa_commit": "509b875f3d207c287497c0a897661062de928bb0",
+  "mikasa_origin": "https://github.com/CognitiveAISystems/MIKASA-Robo.git",
+  "mikasa_local_changes": "M utils/convert_npz_to_rlds/rlds_dataset_builder\n M uv.lock",
+  "installed_versions": [
+    {
+      "name": "absl-py",
+      "version": "2.1.0"
+    },
+    {
+      "name": "arm_pytorch_utilities",
+      "version": "0.4.3"
+    },
+    {
+      "name": "asttokens",
+      "version": "3.0.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2025.1.31"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.1"
+    },
+    {
+      "name": "click",
+      "version": "8.1.8"
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.1"
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6"
+    },
+    {
+      "name": "comm",
+      "version": "0.2.2"
+    },
+    {
+      "name": "contourpy",
+      "version": "1.3.0"
+    },
+    {
+      "name": "coolname",
+      "version": "2.2.0"
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1"
+    },
+    {
+      "name": "dacite",
+      "version": "1.9.2"
+    },
+    {
+      "name": "decorator",
+      "version": "5.2.1"
+    },
+    {
+      "name": "docker-pycreds",
+      "version": "0.4.0"
+    },
+    {
+      "name": "docstring_parser",
+      "version": "0.16"
+    },
+    {
+      "name": "eval_type_backport",
+      "version": "0.2.2"
+    },
+    {
+      "name": "exceptiongroup",
+      "version": "1.2.2"
+    },
+    {
+      "name": "executing",
+      "version": "2.2.0"
+    },
+    {
+      "name": "Farama-Notifications",
+      "version": "0.0.4"
+    },
+    {
+      "name": "fast_kinematics",
+      "version": "0.2.2"
+    },
+    {
+      "name": "filelock",
+      "version": "3.18.0"
+    },
+    {
+      "name": "fonttools",
+      "version": "4.56.0"
+    },
+    {
+      "name": "fsspec",
+      "version": "2025.3.0"
+    },
+    {
+      "name": "gitdb",
+      "version": "4.0.12"
+    },
+    {
+      "name": "GitPython",
+      "version": "3.1.44"
+    },
+    {
+      "name": "GPUtil",
+      "version": "1.4.0"
+    },
+    {
+      "name": "grpcio",
+      "version": "1.71.0"
+    },
+    {
+      "name": "gym",
+      "version": "0.25.2"
+    },
+    {
+      "name": "gym-notices",
+      "version": "0.0.8"
+    },
+    {
+      "name": "gymnasium",
+      "version": "0.29.1"
+    },
+    {
+      "name": "h5py",
+      "version": "3.13.0"
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "0.29.3"
+    },
+    {
+      "name": "idna",
+      "version": "3.10"
+    },
+    {
+      "name": "imageio",
+      "version": "2.37.0"
+    },
+    {
+      "name": "imageio-ffmpeg",
+      "version": "0.6.0"
+    },
+    {
+      "name": "importlib_metadata",
+      "version": "8.6.1"
+    },
+    {
+      "name": "importlib_resources",
+      "version": "6.5.2"
+    },
+    {
+      "name": "ipython",
+      "version": "8.18.1"
+    },
+    {
+      "name": "ipywidgets",
+      "version": "8.1.5"
+    },
+    {
+      "name": "jedi",
+      "version": "0.19.2"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "name": "joblib",
+      "version": "1.5.3"
+    },
+    {
+      "name": "jupyterlab_widgets",
+      "version": "3.0.13"
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.4.7"
+    },
+    {
+      "name": "lxml",
+      "version": "5.3.1"
+    },
+    {
+      "name": "mani_skill",
+      "version": "3.0.0b15"
+    },
+    {
+      "name": "Markdown",
+      "version": "3.7"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "3.0.0"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.2"
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.9.2"
+    },
+    {
+      "name": "matplotlib-inline",
+      "version": "0.1.7"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2"
+    },
+    {
+      "name": "mikasa_robo_suite",
+      "version": "0.0.3"
+    },
+    {
+      "name": "mplib",
+      "version": "0.1.1"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    },
+    {
+      "name": "networkx",
+      "version": "3.2.1"
+    },
+    {
+      "name": "numpy",
+      "version": "1.23.5"
+    },
+    {
+      "name": "nvidia-cublas-cu12",
+      "version": "12.1.3.1"
+    },
+    {
+      "name": "nvidia-cuda-cupti-cu12",
+      "version": "12.1.105"
+    },
+    {
+      "name": "nvidia-cuda-nvrtc-cu12",
+      "version": "12.1.105"
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu12",
+      "version": "12.1.105"
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "version": "8.9.2.26"
+    },
+    {
+      "name": "nvidia-cufft-cu12",
+      "version": "11.0.2.54"
+    },
+    {
+      "name": "nvidia-curand-cu12",
+      "version": "10.3.2.106"
+    },
+    {
+      "name": "nvidia-cusolver-cu12",
+      "version": "11.4.5.107"
+    },
+    {
+      "name": "nvidia-cusparse-cu12",
+      "version": "12.1.0.106"
+    },
+    {
+      "name": "nvidia-cusparselt-cu12",
+      "version": "0.6.2"
+    },
+    {
+      "name": "nvidia-ml-py",
+      "version": "12.570.86"
+    },
+    {
+      "name": "nvidia-nccl-cu12",
+      "version": "2.19.3"
+    },
+    {
+      "name": "nvidia-nvjitlink-cu12",
+      "version": "12.4.127"
+    },
+    {
+      "name": "nvidia-nvtx-cu12",
+      "version": "12.1.105"
+    },
+    {
+      "name": "opencv-python",
+      "version": "4.10.0.84"
+    },
+    {
+      "name": "packaging",
+      "version": "24.2"
+    },
+    {
+      "name": "pandas",
+      "version": "1.5.0"
+    },
+    {
+      "name": "parso",
+      "version": "0.8.4"
+    },
+    {
+      "name": "pexpect",
+      "version": "4.9.0"
+    },
+    {
+      "name": "pillow",
+      "version": "11.1.0"
+    },
+    {
+      "name": "pip",
+      "version": "25.0"
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.3.6"
+    },
+    {
+      "name": "prompt_toolkit",
+      "version": "3.0.50"
+    },
+    {
+      "name": "protobuf",
+      "version": "5.29.3"
+    },
+    {
+      "name": "psutil",
+      "version": "7.0.0"
+    },
+    {
+      "name": "ptyprocess",
+      "version": "0.7.0"
+    },
+    {
+      "name": "pure_eval",
+      "version": "0.2.3"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.19.1"
+    },
+    {
+      "name": "pynvml",
+      "version": "12.0.0"
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.2.1"
+    },
+    {
+      "name": "pyperclip",
+      "version": "1.9.0"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "pytorch-seed",
+      "version": "0.2.0"
+    },
+    {
+      "name": "pytorch_kinematics",
+      "version": "0.7.4"
+    },
+    {
+      "name": "pytz",
+      "version": "2025.1"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.2"
+    },
+    {
+      "name": "regex",
+      "version": "2026.1.15"
+    },
+    {
+      "name": "requests",
+      "version": "2.32.3"
+    },
+    {
+      "name": "rich",
+      "version": "13.9.4"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.7.0"
+    },
+    {
+      "name": "sapien",
+      "version": "3.0.0b1"
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.6.1"
+    },
+    {
+      "name": "scipy",
+      "version": "1.13.1"
+    },
+    {
+      "name": "sentry-sdk",
+      "version": "2.22.0"
+    },
+    {
+      "name": "setproctitle",
+      "version": "1.3.5"
+    },
+    {
+      "name": "setuptools",
+      "version": "75.8.0"
+    },
+    {
+      "name": "shtab",
+      "version": "1.7.1"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "smmap",
+      "version": "5.0.2"
+    },
+    {
+      "name": "stack-data",
+      "version": "0.6.3"
+    },
+    {
+      "name": "sympy",
+      "version": "1.13.1"
+    },
+    {
+      "name": "tabulate",
+      "version": "0.9.0"
+    },
+    {
+      "name": "tensorboard",
+      "version": "2.18.0"
+    },
+    {
+      "name": "tensorboard-data-server",
+      "version": "0.7.2"
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.7.0"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.19.1"
+    },
+    {
+      "name": "toppra",
+      "version": "0.6.0"
+    },
+    {
+      "name": "torch",
+      "version": "2.2.1"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.66.5"
+    },
+    {
+      "name": "traitlets",
+      "version": "5.14.3"
+    },
+    {
+      "name": "transformers",
+      "version": "4.44.2"
+    },
+    {
+      "name": "transforms3d",
+      "version": "0.4.2"
+    },
+    {
+      "name": "trimesh",
+      "version": "4.6.4"
+    },
+    {
+      "name": "triton",
+      "version": "2.2.0"
+    },
+    {
+      "name": "typeguard",
+      "version": "4.4.2"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.12.2"
+    },
+    {
+      "name": "tyro",
+      "version": "0.9.16"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.3.0"
+    },
+    {
+      "name": "wandb",
+      "version": "0.18.5"
+    },
+    {
+      "name": "wcwidth",
+      "version": "0.2.13"
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.1.3"
+    },
+    {
+      "name": "wget",
+      "version": "3.2"
+    },
+    {
+      "name": "wheel",
+      "version": "0.45.1"
+    },
+    {
+      "name": "widgetsnbextension",
+      "version": "4.0.13"
+    },
+    {
+      "name": "zipp",
+      "version": "3.21.0"
+    }
+  ]
+}
